@@ -1,0 +1,46 @@
+# Package validation
+
+Date: 2026-09-10.
+
+Result: Passed for package integrity and structural conformance. This validation does not certify the knowledge content or approve ADR-0001.
+
+- Three complete self-contained KPS-0002 charters.
+- Three Foundation CKT v1.0 candidates.
+- Three complete accessible source registers: 310 total turns and 30 visually inspected attachments.
+- Three provisional review records tied to exact candidate hashes.
+- ADR-0001 provides a proposed mapping between BP01 and BP02; approval remains pending.
+- Required CKT headings, candidate states and inactive locks verified.
+- Local Markdown links resolve and code fences are balanced.
+- No GitHub publication or current remote-state synchronization was performed.
+- README.md SHA-256 was refreshed after an entry-point accuracy correction that points to the already existing T7 review and audit files. Other listed hashes, certification language, and ADR-0001 status are unchanged.
+- Foundation-Knowledge-Matrix.md SHA-256 was refreshed after aligning the structure-review gate line with the already existing Passed review records. Other listed hashes, certification language, and ADR-0001 status are unchanged.
+- Foundation-Certification-Workflow.md SHA-256 was refreshed after aligning two stale current-state sentences with the already existing CKT candidates and T7 audits. Other listed hashes, certification language, and ADR-0001 status are unchanged.
+
+## SHA-256 manifest
+
+This report and the ZIP are excluded from their own manifest.
+
+| File | SHA-256 |
+|---|---|
+| Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md | 004e772fe52ea9bec04c9d8b5eb52bbd529d82b3d4b877ba59a349a39ca2b593 |
+| Foundation/CKT/BP01/BP01-Foundation-CKT-v1.0.md | 2f9a15baa13e427f1d64c31de765220de4e772de26d3b162697ecc20c57f88f8 |
+| Foundation/CKT/BP01/BP01-Source-Register.md | 919dcc751952d6d715a2d1944cb46f11519ee295d4c434c299f6449cf3935a3d |
+| Foundation/CKT/BP02/BP02-Foundation-CKT-v1.0.md | ec467dcd3b4bd5d4a3c4d5e48cbab10ed24de38c0ec46709540618c7977d7b50 |
+| Foundation/CKT/BP02/BP02-Source-Register.md | 0e904471a4c24456d1966ca8544e7780b71c382fa719b7f7929e023313db4153 |
+| Foundation/CKT/BP03/BP03-Foundation-CKT-v1.0.md | 94fe044c9f23ab627a4937dc54306f6cc2cd7f7fc424da458045c82e644131bd |
+| Foundation/CKT/BP03/BP03-Source-Register.md | d7e390310f82705138a5565e78f5f4866c1e1d584885d7254d8fd564d04b9d7d |
+| Foundation/Reviews/BP01-Claim-Source-Audit-v1.0.md | 14b91c8a35731543e92f3554e2d045dd96b14ee1ea1964fe5b9d77347de73c18 |
+| Foundation/Reviews/BP01-Foundation-Review-v1.0.md | 05d39dc922009629f30837f1d86ad5d73d65a9c6f878cae9cb81804517235918 |
+| Foundation/Reviews/BP02-Claim-Source-Audit-v1.0.md | ef7b619be5ab21b1fb6b64860560fe6f1eddb864642d908bc5300d5d181a933f |
+| Foundation/Reviews/BP02-Foundation-Review-v1.0.md | b17308567f42127fecdf3a895bcfaadecb6e79159e64a8286cf62290e536f33f |
+| Foundation/Reviews/BP03-Claim-Source-Audit-v1.0.md | cee704b7cb779f9286d16a4deb8f71a13caeafecc31e129a2f4b727183165a2a |
+| Foundation/Reviews/BP03-Foundation-Review-v1.0.md | 43e30908ef40c3196bc46311e6ff0f9e2dfc68c896aea06bb0cb3651de0eff7d |
+| Foundation/Reviews/Foundation-Certification-Workflow.md | 18cb51c5d9917a811256be3cddf2648424b89f1e13d04db3ff65818b5e16a159 |
+| Foundation/Reviews/Foundation-Knowledge-Matrix.md | 68ed7f35dd8f59052f16be911a0fb2d07e951799ac0e996b6e5c0cbde47571ee |
+| Foundation/Standards/KPS/KPS-0002-BP01-Foundation-Certification.md | 24636fb806ff031b6c3da47428ac78dd3e3a4f8420c294ddd552a11850e6b4b6 |
+| Foundation/Standards/KPS/KPS-0002-BP02-Foundation-Certification.md | e87f3dcd519796eabf3491a878aef1889aad232ba02ba8d1643cd555f3abaf20 |
+| Foundation/Standards/KPS/KPS-0002-BP03-Foundation-Certification.md | dd237c930c6f94cc4b6371276545ad5ec1dcb79aa0dbe62f069523ebb2cb4334 |
+| Foundation/Standards/KPS/Sources/KPS-0002-Approved-Extensions-Source.md | 7825236c26c692e02e60b774fe338692adda992d4e2e9c9b442da9c8fd67e791 |
+| Foundation/Standards/KPS/Sources/KPS-0002-Master-Prompt-v2.0-Source.md | 937e6e7e3f070ba5d7de93f5c528fa2d46bfd2f4b20b42e36444e271579c18ed |
+| README.md | d32be49ad340efc2acee38e5223e9e47a18dac10c72d6d761525e09323a5d157 |
+
