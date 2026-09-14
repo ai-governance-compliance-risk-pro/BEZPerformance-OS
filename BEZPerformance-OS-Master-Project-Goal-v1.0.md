@@ -4,7 +4,7 @@ title: "BEZPerformance-OS — Master Project Goal"
 artifact_type: Project-Level Governing Derivative
 artifact_subtype: Operational Strategic Synthesis
 version: "1.0"
-status: Draft
+status: Active
 strategic_authority: BP01
 human_owner: "Project Owner (Kate)"
 authoritative_language: "English (authoritative master for MPG-001 only; does not supersede BP01-D07 or resolve XDR-004)"
@@ -15,7 +15,7 @@ approver: "Kate"
 approval_date: "2026-09-14"
 approval_locator: "deec5a697457eba3dc8cebfc29fa25764f113fb7:BEZPerformance-OS-Master-Project-Goal-v1.0.md"
 approved_text_sha256: "605750664018a89045d2b2ac5898707a7d0ea55ff11ba34985a4a130bb92b8ee"
-effective_date: null
+effective_date: "2026-09-14"
 foundation_dependency_status: Uncertified
 foundation_lock: Inactive
 adr_0001_status: Proposed
