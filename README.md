@@ -9,6 +9,12 @@ status: Three CKT candidates recovered — certification pending
 
 This package now contains three self-contained KPS-0002 Execution Charters and three Foundation CKT v1.0 candidates reconstructed directly from the accessible BP01, BP02 and BP03 conversations.
 
+## Strategic Direction and Project Goal
+
+- [Master Project Goal (MPG-001 v1.0)](BEZPerformance-OS-Master-Project-Goal-v1.0.md) — Status: Active (effective 2026-09-14, approved by Kate).
+- **Authority model**: BP01 maintains foundational strategic authority. MPG-001 acts as the active operational strategic synthesis translating recovered strategic direction into operational execution without modifying the uncertified status of Foundation artifacts.
+- **Human interface and Obsidian vault**: The repository root serves directly as the root/vault for Obsidian. Human navigation and knowledge browsing occur via Obsidian's native file explorer and search without requiring plugins, custom configurations, or duplication of content. Standard portable Markdown links (`[label](path)`) ensure full compatibility across GitHub, Cursor, and Obsidian.
+
 ## Execution Charters
 
 | Domain | Canonical charter |
