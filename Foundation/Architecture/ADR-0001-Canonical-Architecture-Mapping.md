@@ -67,7 +67,7 @@ The mapping preserves conceptual meaning without duplicating content.
 
 ## Naming
 
-The current filesystem displays `Agents`, while Git’s index records `AGENTS/.gitkeep` on a case-insensitive Mac filesystem. Before the next commit, BP02 should select one canonical spelling and perform a case-safe rename. Recommended spelling: `Agents`, matching the other title-case top-level directories.
+The current filesystem displays `Agents`, while Git’s index initially recorded `AGENTS/.gitkeep` on a case-insensitive Mac filesystem. Before the next commit, BP02 selected `Agents` as the canonical spelling and performed a case-safe rename matching the other title-case top-level directories (implemented via AWQ-008).
 
 `Knowledge-Domains` is retained for the current Foundation milestone. A later naming standard may replace it through a separate ADR; this decision does not rename it.
 

@@ -37,7 +37,7 @@ Accessible pagination is complete for all three conversations. Thirty attachment
 
 Follow the [Foundation Certification Workflow](Foundation/Reviews/Foundation-Certification-Workflow.md) and the populated [Foundation Knowledge Matrix](Foundation/Reviews/Foundation-Knowledge-Matrix.md).
 
-Initial cross-domain review found one Major issue: BP01’s historical Operating Map and BP02’s later layer proposals need a canonical mapping decision. [ADR-0001 — Canonical Architecture Mapping](Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md) now provides a concrete proposed resolution. The T7 claim-to-source audits exist and remain Blocked — Source Required because turn bodies and attachment binaries are not in this repository. Certification remains pending. ADR-0001 remains Proposed. Foundation Lock is inactive.
+Initial cross-domain review found one Major issue: BP01’s historical Operating Map and BP02’s later layer proposals need a canonical mapping decision. [ADR-0001 — Canonical Architecture Mapping](Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md) now provides a concrete proposed resolution. The T7 claim-to-source audits exist and remain Blocked — Source Required because turn bodies and attachment binaries are not in this repository. Certification remains pending. ADR-0001 is Approved v1.0 (XDR-001 resolved in design). Foundation Lock is inactive.
 
 | Domain | Review record | Claim-to-source audit |
 |---|---|---|
