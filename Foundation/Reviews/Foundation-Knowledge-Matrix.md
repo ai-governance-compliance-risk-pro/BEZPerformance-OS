@@ -53,13 +53,13 @@ Cross-domain ownership map derived from the three recovered KPS-0002 candidates.
 | REL-003 | BP03 findings | Handoff to | BP02 decisions | BP03 Constitution | Possible layer ownership | BP02 decides architecture; BP03 retains experience | Provisional |
 | REL-004 | BP01 Observatory | Requires placement by | BP02 | BP01 open question | Ownership ambiguity | BP01 owns strategic purpose; BP02 owns structural placement | Open minor |
 | REL-005 | BP03 GitHub workflow | Uses | BP02 source-of-truth architecture | Both CKTs | Terminology overlap | Separate workflow from authority | Resolved |
-| REL-006 | BP01 Operating Map | Maps to | BP02 repository architecture | Both CKTs; ADR-0001 | Multiple taxonomies | BP01 owns the strategic view; BP02 owns repository structure | Proposed resolution |
+| REL-006 | BP01 Operating Map | Maps to | BP02 repository architecture | Both CKTs; ADR-0001 | Multiple taxonomies | BP01 owns the strategic view; BP02 owns repository structure | Resolved |
 
 ## Cross-domain findings
 
 | Finding | Severity | Description | Required action | Status |
 |---|---|---|---|---|
-| XDR-001 | Major | BP01 Operating Map and BP02 layer proposals use different taxonomies without a recorded canonical supersession | Review and approve Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md | Proposed resolution — approval pending |
+| XDR-001 | Major | BP01 Operating Map and BP02 layer proposals use different taxonomies without a recorded canonical supersession | Review and approve Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md | Resolved |
 | XDR-002 | Minor | “Digital Operating System” and “AI Knowledge Operating System” appear as overlapping parent labels | Establish one canonical system name and treat the other as historical or scoped vocabulary | Open |
 | XDR-003 | Minor | Governance appears as BP01 strategic principles, BP02 transverse system control and BP03 human approval | Retain facet split in canonical definitions | Resolved provisionally |
 | XDR-004 | Minor | BP01 German-master rule differs from BP02’s later English-official proposal | BP01 owns company language policy; record a deliberate cross-domain language decision before publication | Open |
@@ -72,7 +72,7 @@ Cross-domain ownership map derived from the three recovered KPS-0002 candidates.
 - BP03 source recovered: complete accessible pagination; 36 turns; 10 attachments inspected.
 - Three KPS-0002 candidates created: yes.
 - Structure review: Passed in the BP01, BP02 and BP03 Foundation Review records. VALIDATION.md already records required CKT headings, candidate states and inactive locks as verified. This line does not recertify FKM rows, close XDR-001, or change certification or Foundation Lock status.
-- Knowledge review: T7 claim-to-source audit executed (Builder); recommendation Blocked — Source Required for BP01, BP02 and BP03. See Foundation/Reviews/BP01-Claim-Source-Audit-v1.0.md, BP02-Claim-Source-Audit-v1.0.md and BP03-Claim-Source-Audit-v1.0.md. FKM-001–019, REL-001–006 and XDR-* rows are not recertified. XDR-001 remains open.
-- Architecture review: one Major cross-domain finding open.
+- Knowledge review: T7 claim-to-source audit executed (Builder); recommendation Blocked — Source Required for BP01, BP02 and BP03. See Foundation/Reviews/BP01-Claim-Source-Audit-v1.0.md, BP02-Claim-Source-Audit-v1.0.md and BP03-Claim-Source-Audit-v1.0.md. FKM-001–019, REL-001–006 and XDR-* rows are not recertified. XDR-001 resolved in design via approved ADR-0001.
+- Architecture review: resolved in design via approved ADR-0001 (XDR-001 resolved).
 - Foundation certification: Pending.
 - Foundation Lock: Inactive for all candidates.

@@ -1,11 +1,11 @@
 ---
 id: ADR-0001
 title: Canonical Architecture Mapping
-version: "0.1"
-status: Proposed
+version: "1.0"
+status: Approved
 owner: "BP02 — OS Architecture"
-decision_date: null
-approver: null
+decision_date: "2026-09-15"
+approver: "Kate"
 supersedes: null
 related_findings: [XDR-001, XDR-002, XDR-004]
 ---
@@ -100,7 +100,7 @@ Use **BEZPerformance-OS** as the canonical product and repository name. “Knowl
 3. Preserve both without a mapping. Rejected because it leaves ownership and navigation ambiguous.
 4. Create one universal taxonomy for strategy, repository, product and workflow. Rejected because these are different architectural views.
 
-## Approval Required
+## Approval
 
-Status remains **Proposed**. Approval should record the decision date and approver. After approval, update XDR-001 to Resolved, re-run the three Architecture Reviews and decide whether any CKT text needs a versioned correction before certification.
+Status is **Approved** (Option 4 — Linked Architectural Views). Decision recorded on 2026-09-15 by Kate (Project Owner). XDR-001 is resolved in design. BP01 retains strategic and semantic authority; BP02 provides the complementary repository architecture (`Foundation/`, `Knowledge-Domains/`, `Agents/`, `Platform/`, `Operations/`); governance is transverse across all five areas without forming a competing sixth layer. Neither view supersedes or competes with the other.
 
