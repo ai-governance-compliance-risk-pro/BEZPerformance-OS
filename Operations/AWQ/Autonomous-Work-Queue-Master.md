@@ -12,7 +12,7 @@ roadmap_ref: ../Roadmaps/Execution-Roadmap-v1.0.md
 created: "2026-09-16"
 updated: "2026-09-16"
 stale_after: "7 days for ACTIVE/BLOCKED/HUMAN_GATE"
-authority_class_of_this_document: New recommendation implemented under AWQ-009 (ESC-AWQ003-01 approved); ESC-AWQ003-02 not approved; this file is not approved project law
+authority_class_of_this_document: "Official operational planning model; ESC-AWQ003-02 APPROVED 2026-09-16 by Project Owner (Kate); files implemented under AWQ-009 after ESC-AWQ003-01; YAML document status remains DRAFT; exclusions and evolvability as registered below"
 ---
 
 # Autonomous Work Queue Master v1.0
@@ -24,6 +24,94 @@ Portable links: [MPG-001](../../BEZPerformance-OS-Master-Project-Goal-v1.0.md), 
 Standard portable Markdown links only (`[label](relative-path)` as the allowed syntax; no live example href). No wikilinks, Dataview, or required plugins.
 
 If session memory disagrees with this Git file, **Git wins**. Agents must not write `status` from memory without editing this file. Cursor Projects is transient coordination only.
+
+## Operating-model approval (ESC-AWQ003-02)
+
+- `esc_id`: ESC-AWQ003-02
+- `registration_status`: APPROVED
+- `decision_authority`: Project Owner (Kate)
+- `decision_date`: 2026-09-16
+- Manifest (only AC carrier): `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/esc-awq003-02-20260916/requirement-manifest.md` `sha256:7df0cd0f96b76148e482d6af41886c33ca59dc0f707f56807ccfae6aa005fb29`
+- Bound verified design: `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-003-20260916/architect-brief-awq-003-v2.md` `sha256:e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a`
+- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` remains `COMPLETE` (not reopened) at Git `HEAD` `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02`
+
+`criterion_id` AC-ESC02-001 (path and hash above), exact criterion text:
+
+```
+APPROVE ESC-AWQ003-02.
+
+Decision:
+
+The verified Roadmap + AWQ planning model is approved as the official
+operational planning model of BEZPerformance-OS.
+
+This approval establishes the governing operational relationship:
+
+MPG-001
+→ Strategic Objectives
+→ Execution Roadmap
+→ Autonomous Work Queue
+→ Governed Execution
+→ Verification
+→ Learning
+→ Replanning
+```
+
+`criterion_id` AC-ESC02-002 (path and hash above), SCOPE OF APPROVAL, exact criterion text:
+
+```
+SCOPE OF APPROVAL
+
+Approve the operational model and its governing semantics, including:
+
+- Roadmap as the durable planning layer;
+- AWQ Master as the durable operational work-state layer;
+- Git as durable Source of Truth;
+- Cursor Projects as transient coordination state;
+- the governed AWQ lifecycle;
+- transition authorization semantics;
+- Observe → Generate Work → Prioritize → Authorize/Route
+  → Execute → Verify → Learn → Replan;
+- human gates;
+- fail-closed verification;
+- durable history and traceability;
+- synchronization and stale-state controls;
+- portable Markdown / Obsidian compatibility.
+```
+
+`criterion_id` AC-ESC02-003 (path and hash above), exact criterion text:
+
+```
+IMPORTANT:
+
+This approval does NOT make every current YAML field, template detail,
+file layout detail or implementation choice permanently immutable.
+
+The operating model may evolve through governed, versioned and verified
+changes.
+```
+
+`criterion_id` AC-ESC02-004 (path and hash above), explicit exclusions, exact criterion text:
+
+```
+This approval does NOT:
+
+- resolve XDR-004;
+- establish a binding language policy;
+- certify Foundation;
+- activate Foundation Lock;
+- approve OBJ-003 through OBJ-010;
+- authorize Observatory;
+- authorize Continuous Intelligence;
+- authorize Technology Radar;
+- authorize GRC Intelligence Engine;
+- authorize database/runtime/scheduler architecture;
+- modify MPG-001;
+- override ADR-0001;
+- bypass future Human Gates.
+```
+
+No new AWQ family or item is opened by this registration. HIST STOP_LOOP remains closed. Taxonomy and permitted-transition tables below are unchanged.
 
 ## 1. Closed AWQ state taxonomy (exactly ten)
 
@@ -317,7 +405,7 @@ execution_mode: DESIGN-ONLY
 authority: human-objective DESIGN-ONLY; last completion transition verifier-controlled (design verified 20/20)
 dependencies: [AWQ-013-git-9e80a9c]
 blockers: []
-human_gate: false — ESC-AWQ003-02 remains unapproved (brief is not law)
+human_gate: false
 assigned_role: Orchestrator
 verification_requirement: Independent Verifier of architect-brief-awq-003-v2.md against AWQ-003 Requirement Manifest
 evidence: "store path architect-brief-awq-003-v2.md sha256 e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a; design verified 20/20; 0 mandatory regressions"
@@ -335,7 +423,7 @@ git_trace: no_git_record
 attempt: 2
 attempt_kind: remediation_retry
 requirement_manifest_hash: sha256:0f167adcc0f9739a23cde8b7dee48ee73745adac4aab65798ae28efc395d4c65
-authorization_locator: AWQ-003 DESIGN-ONLY human-objective (not ESC-AWQ003-02)
+authorization_locator: AWQ-003 DESIGN-ONLY human-objective; ESC-AWQ003-02 APPROVED 2026-09-16 registers the implemented Roadmap+AWQ model and does not reopen this COMPLETE DESIGN-ONLY instance
 ```
 
 ### AWQ-004-UNRECORDED
@@ -502,7 +590,7 @@ awq_id: AWQ-009
 instance_id: AWQ-009-20260916-ops-planning-impl
 title: Implement persistent operational planning files
 objective: Create Operations/Roadmaps/Execution-Roadmap-v1.0.md and Operations/AWQ/Autonomous-Work-Queue-Master.md per verified AWQ-003 v2 without treating the brief as project law
-source_reason: Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation; DO NOT APPROVE ESC-AWQ003-02
+source_reason: Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation; contemporaneous constraint DO NOT APPROVE ESC-AWQ003-02 applied at that authorization. Subsequent Project Owner (Kate) 2026-09-16 APPROVE ESC-AWQ003-02 registered on this Master and the Roadmap; this instance remains COMPLETE
 priority: 1
 status: COMPLETE
 execution_mode: IMPLEMENT
@@ -518,7 +606,7 @@ created: "2026-09-16"
 updated: "2026-09-16"
 completed: "2026-09-16"
 outcome: STOP_DONE
-next_action: none (item terminal COMPLETE); ESC-AWQ003-02 remains unapproved and is not this instance next_action
+next_action: none (item terminal COMPLETE); ESC-AWQ003-02 APPROVED 2026-09-16 is not this instance next_action and does not reopen this COMPLETE item
 historical_flag: false
 superseded_by: ""
 blocked_restore_state: ""
@@ -698,3 +786,4 @@ Title is taken from the existing git commit subject/GATE labels, not a new certi
 | 2026-09-16 | Initial DRAFT Master created under authorized AWQ-009. Brief treated as New recommendation, not project law. ESC-AWQ003-02 unapproved. HIST STOP_LOOP not reopened. | Builder (ACTIVE AWQ-009) |
 | 2026-09-16 | AWQ-009-20260916-ops-planning-impl ACTIVE→NEEDS_VERIFICATION (autonomous). Published Git SoT HEAD origin/main `1619c587a0f601a1c356b069c4003785cf8f7f7a`; implementation independently verified (attempt 1 and attempt 2 published-state). Schema unchanged. | Orchestrator |
 | 2026-09-16 | AWQ-009-20260916-ops-planning-impl NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 10/10 mandatory pass; 0 mandatory regressions. ESC-AWQ003-02 still unapproved; files remain New recommendation, not project law. | Orchestrator after Verifier |
+| 2026-09-16 | ESC-AWQ003-02 registered APPROVED: Project Owner (Kate); official operational planning model; scope AC-ESC02-002; evolvability AC-ESC02-003; exclusions AC-ESC02-004; traceability AWQ-003 v2 `e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a` and AWQ-009 COMPLETE at `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02`. AWQ-003 DESIGN-ONLY and AWQ-009 remain COMPLETE; HIST STOP_LOOP not reopened; no new AWQ family/item; taxonomy/transitions unchanged. | Builder (ESC-AWQ003-02) |

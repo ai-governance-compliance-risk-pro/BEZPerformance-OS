@@ -14,7 +14,7 @@ language_note: "Technical English in this file is local working language; subord
 related_adr: [ADR-0001]
 related_xdr: [XDR-004]
 mpg_ref: BEZPerformance-OS-Master-Project-Goal-v1.0.md
-authority_class_of_this_document: New recommendation implemented under AWQ-009 (ESC-AWQ003-01 approved); ESC-AWQ003-02 not approved; this file is not approved project law
+authority_class_of_this_document: "Official operational planning model; ESC-AWQ003-02 APPROVED 2026-09-16 by Project Owner (Kate); files implemented under AWQ-009 after ESC-AWQ003-01; YAML document status remains DRAFT; exclusions and evolvability as registered below"
 implementation_authorized_scope: "AWQ-009 Operations Roadmap + AWQ Master files only"
 ---
 
@@ -24,7 +24,95 @@ This file is the **planning-horizons** layer. It translates approved MPG-001 ope
 
 Durable operational record: Git portable Markdown. Cursor Projects is transient and must not override this file.
 
-Authority stack (Architect brief AWQ-003 v2 §3.1, labeled **New recommendation**, not project law):
+## Operating-model approval (ESC-AWQ003-02)
+
+- `esc_id`: ESC-AWQ003-02
+- `registration_status`: APPROVED
+- `decision_authority`: Project Owner (Kate)
+- `decision_date`: 2026-09-16
+- Manifest (only AC carrier): `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/esc-awq003-02-20260916/requirement-manifest.md` `sha256:7df0cd0f96b76148e482d6af41886c33ca59dc0f707f56807ccfae6aa005fb29`
+- Bound verified design: `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-003-20260916/architect-brief-awq-003-v2.md` `sha256:e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a`
+- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` `status: COMPLETE` at Git `HEAD` `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02` (AWQ-009 published complete; lifecycle not reopened)
+
+`criterion_id` AC-ESC02-001 (path and hash above), exact criterion text:
+
+```
+APPROVE ESC-AWQ003-02.
+
+Decision:
+
+The verified Roadmap + AWQ planning model is approved as the official
+operational planning model of BEZPerformance-OS.
+
+This approval establishes the governing operational relationship:
+
+MPG-001
+→ Strategic Objectives
+→ Execution Roadmap
+→ Autonomous Work Queue
+→ Governed Execution
+→ Verification
+→ Learning
+→ Replanning
+```
+
+`criterion_id` AC-ESC02-002 (path and hash above), SCOPE OF APPROVAL, exact criterion text:
+
+```
+SCOPE OF APPROVAL
+
+Approve the operational model and its governing semantics, including:
+
+- Roadmap as the durable planning layer;
+- AWQ Master as the durable operational work-state layer;
+- Git as durable Source of Truth;
+- Cursor Projects as transient coordination state;
+- the governed AWQ lifecycle;
+- transition authorization semantics;
+- Observe → Generate Work → Prioritize → Authorize/Route
+  → Execute → Verify → Learn → Replan;
+- human gates;
+- fail-closed verification;
+- durable history and traceability;
+- synchronization and stale-state controls;
+- portable Markdown / Obsidian compatibility.
+```
+
+`criterion_id` AC-ESC02-003 (path and hash above), exact criterion text:
+
+```
+IMPORTANT:
+
+This approval does NOT make every current YAML field, template detail,
+file layout detail or implementation choice permanently immutable.
+
+The operating model may evolve through governed, versioned and verified
+changes.
+```
+
+`criterion_id` AC-ESC02-004 (path and hash above), explicit exclusions, exact criterion text:
+
+```
+This approval does NOT:
+
+- resolve XDR-004;
+- establish a binding language policy;
+- certify Foundation;
+- activate Foundation Lock;
+- approve OBJ-003 through OBJ-010;
+- authorize Observatory;
+- authorize Continuous Intelligence;
+- authorize Technology Radar;
+- authorize GRC Intelligence Engine;
+- authorize database/runtime/scheduler architecture;
+- modify MPG-001;
+- override ADR-0001;
+- bypass future Human Gates.
+```
+
+This Roadmap YAML `status: DRAFT` remains document status, not AWQ item status, and is not changed by this registration.
+
+Authority stack (Architect brief AWQ-003 v2 §3.1, verified design; official operational planning model per ESC-AWQ003-02 APPROVED 2026-09-16; evolvable per AC-ESC02-003):
 
 - Strategic source: BP01 CKT (uncertified)
 - Operational strategic synthesis: [MPG-001](../../BEZPerformance-OS-Master-Project-Goal-v1.0.md)
@@ -81,3 +169,4 @@ Horizon values used: `now`, `next`, `later`. Dated windows are not claimed. No `
 |---|---|---|
 | 2026-09-16 | Initial DRAFT Roadmap created under authorized AWQ-009 from verified Architect brief AWQ-003 v2 (New recommendation, not project law). ESC-AWQ003-02 remains unapproved. | Builder (ACTIVE AWQ-009) |
 | 2026-09-16 | OBJ-001 `in_progress`→`done` to match published AWQ-009 implementation at `1619c58` after independent Verifier `verified`/`complete`. Schema/horizons unchanged. ESC-AWQ003-02 still unapproved. | Orchestrator |
+| 2026-09-16 | ESC-AWQ003-02 registered APPROVED: Project Owner (Kate); official operational planning model; scope AC-ESC02-002; evolvability AC-ESC02-003; exclusions AC-ESC02-004; traceability AWQ-003 v2 `e4825f35…41191a` and AWQ-009 COMPLETE at `9a4f6d6`. YAML `status` remains DRAFT. OBJ-003–010 remain `implementation_authorized: false`. No schema/horizon redesign. | Builder (ESC-AWQ003-02) |
