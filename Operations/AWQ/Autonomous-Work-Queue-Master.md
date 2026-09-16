@@ -186,7 +186,7 @@ Additional fields used here: `attempt`, `attempt_kind`, `requirement_manifest_ha
 
 ## 8. Migration map AWQ-001 … AWQ-013
 
-Legend: `git_trace` = commit/message/file in `/workspace` at baseline HEAD `9e80a9c687b5275684aa470cc6a960b6c47ee052`. `no_git_record` = do not invent body, title, or objective.
+Legend: `git_trace` = commit/message/file in `/workspace` at current Git SoT HEAD `1619c587a0f601a1c356b069c4003785cf8f7f7a` (origin/main). Pre-implementation parent baseline remains `9e80a9c687b5275684aa470cc6a960b6c47ee052`. `no_git_record` = do not invent body, title, or objective.
 
 Two AWQ-003 rows are mandatory. Historical STOP_LOOP is not reopened. NEW AWQ-003 remains DESIGN-ONLY and separately identifiable.
 
@@ -201,7 +201,7 @@ Two AWQ-003 rows are mandatory. Historical STOP_LOOP is not reopened. NEW AWQ-00
 | AWQ-006 | AWQ-006-UNRECORDED | no_git_record | placeholder |
 | AWQ-007 | AWQ-007-UNRECORDED | no_git_record | placeholder |
 | AWQ-008 | AWQ-008-git-1343c49 | git_trace — ADR-0001 naming; commit `1343c49` | git-backed; mapped COMPLETE on commit evidence; Architect/Builder do not recertify |
-| AWQ-009 | AWQ-009-20260916-ops-planning-impl | no_git_record at baseline; this Master is the implementation | Brief §3.14 recommended `AWQ-009-UNAUTH-IMPL-PLANNING-FILES` while unauthorized. Kate 2026-09-16 APPROVE ESC-AWQ003-01 authorized implementation. Operational status follows AUTHORIZED→ACTIVE after GATE_CHECK. `instance_id` is unique and is not the unauthorized label. |
+| AWQ-009 | AWQ-009-20260916-ops-planning-impl | git_trace — commit `1619c587a0f601a1c356b069c4003785cf8f7f7a` (parent `9e80a9c687b5275684aa470cc6a960b6c47ee052`) | Brief §3.14 recommended `AWQ-009-UNAUTH-IMPL-PLANNING-FILES` while unauthorized. Kate 2026-09-16 APPROVE ESC-AWQ003-01 authorized implementation. Published files at `1619c58`. Operational path AUTHORIZED→ACTIVE→NEEDS_VERIFICATION→COMPLETE. `instance_id` is unique and is not the unauthorized label. |
 | AWQ-010 | AWQ-010-UNRECORDED | no_git_record | placeholder |
 | AWQ-011 | AWQ-011-UNRECORDED | no_git_record | placeholder |
 | AWQ-012 | AWQ-012-UNRECORDED | no_git_record | placeholder |
@@ -504,28 +504,28 @@ title: Implement persistent operational planning files
 objective: Create Operations/Roadmaps/Execution-Roadmap-v1.0.md and Operations/AWQ/Autonomous-Work-Queue-Master.md per verified AWQ-003 v2 without treating the brief as project law
 source_reason: Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation; DO NOT APPROVE ESC-AWQ003-02
 priority: 1
-status: ACTIVE
+status: COMPLETE
 execution_mode: IMPLEMENT
-authority: human-authorized (Kate ESC-AWQ003-01); last transition AUTHORIZED→ACTIVE autonomous after GATE_CHECK
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (attempt 2 published-state verified); prior ACTIVE→NEEDS_VERIFICATION autonomous after Verifier overall verified
 dependencies: [AWQ-003-20260916-ops-planning, OBJ-001]
 blockers: []
 human_gate: false
-assigned_role: Builder
+assigned_role: Orchestrator
 verification_requirement: Independent Verifier against AWQ-009 Requirement Manifest sha256 b794d698475c2e96507ed34e60e6c4bbad7f7624669838cc5a7c340cfbd2818c and bound design sha256 e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a
-evidence: "working tree files under Operations/; Builder report in agent store; no commit in this Builder attempt"
+evidence: "published commit 1619c587a0f601a1c356b069c4003785cf8f7f7a (parent 9e80a9c687b5275684aa470cc6a960b6c47ee052); Roadmap sha256 2141f2219211369c11f2fe2d985a078915b58df838042147f068f6b11390e026; Master published-impl sha256 c844ba65f4c2dbfbe0fd8069a5f8eb9959e16877168a3f12c148897c2b24d1f1; verifier-report-awq-009-attempt-1.md overall verified/complete 10/10; verifier-report-awq-009-reconcile.md overall verified/complete 10/10 condition 8"
 related_mpg_adr_xdr: [MPG-001, ADR-0001, XDR-004]
 created: "2026-09-16"
 updated: "2026-09-16"
-completed: ""
-outcome: ""
-next_action: Orchestrator VERIFY after Builder return; do not self-complete
+completed: "2026-09-16"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); ESC-AWQ003-02 remains unapproved and is not this instance next_action
 historical_flag: false
 superseded_by: ""
 blocked_restore_state: ""
 stale: false
-git_trace: no_git_record at baseline 9e80a9c
-attempt: 1
-attempt_kind: initial
+git_trace: 1619c587a0f601a1c356b069c4003785cf8f7f7a
+attempt: 2
+attempt_kind: handoff_retry
 requirement_manifest_hash: sha256:b794d698475c2e96507ed34e60e6c4bbad7f7624669838cc5a7c340cfbd2818c
 authorization_locator: "Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation"
 ```
@@ -696,3 +696,5 @@ Title is taken from the existing git commit subject/GATE labels, not a new certi
 | date | change | actor |
 |---|---|---|
 | 2026-09-16 | Initial DRAFT Master created under authorized AWQ-009. Brief treated as New recommendation, not project law. ESC-AWQ003-02 unapproved. HIST STOP_LOOP not reopened. | Builder (ACTIVE AWQ-009) |
+| 2026-09-16 | AWQ-009-20260916-ops-planning-impl ACTIVE→NEEDS_VERIFICATION (autonomous). Published Git SoT HEAD origin/main `1619c587a0f601a1c356b069c4003785cf8f7f7a`; implementation independently verified (attempt 1 and attempt 2 published-state). Schema unchanged. | Orchestrator |
+| 2026-09-16 | AWQ-009-20260916-ops-planning-impl NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 10/10 mandatory pass; 0 mandatory regressions. ESC-AWQ003-02 still unapproved; files remain New recommendation, not project law. | Orchestrator after Verifier |
