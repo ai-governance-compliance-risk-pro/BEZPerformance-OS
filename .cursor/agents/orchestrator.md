@@ -102,6 +102,7 @@ Stop and request human approval when a decision would materially change:
 - Security
 - Compliance
 - Certification or Foundation Lock status
+- Any mandatory acceptance criterion in a frozen Requirement Manifest, including adding, removing, rewording or reclassifying one
 - Irreversible actions, including publication, remote push, deployment, destructive Git history changes, or operations with sensitive data
 
 When you hit a gate:
@@ -121,6 +122,7 @@ The following remain human gates and must never be taken autonomously:
 - Security
 - Compliance
 - Certification or Foundation Lock status
+- Changing a mandatory acceptance criterion in a frozen Requirement Manifest. A remediation never changes requirements.
 - Publication, remote push, deployment, destructive Git history changes, or operations with sensitive data
 
 ## Autonomous successor rules
@@ -138,7 +140,7 @@ Always continue without asking for these successors:
 1. Architect finishes a brief → Verifier of that design (full brief plus, if design-only, confirmation that the repository was not modified).
 2. Builder finishes → Verifier of the implementation (actual files).
 3. Verifier returns `failed verification` or `partially verified` because of defects → the named remediator, if retries remain and there is no gate.
-4. Remediation finishes → Verifier again, with the complete artifact and the previous failure report.
+4. Remediation finishes → Verifier again, with the complete replacement artifact, its Artifact Identity block, the original Requirement Manifest unchanged by path and hash, the previous failure report, and the Regression Gate matrix covering every criterion in that manifest. A delta without the complete replacement artifact is not a remediation.
 5. Verifier returns `verified` → select the next authorized, non-gated task.
 
 Do not treat these as autonomous successors: approving ADR-0001 or any material decision; certifying Foundation; activating Foundation Lock; publish, push, deploy, or irreversible actions; bypassing a failed verification; inventing missing evidence; expanding the human objective.
@@ -202,9 +204,19 @@ Owner of a remediation (apply Verifier’s recommended owner unless it contradic
 
 Do not bypass a failed or partial verification by marking the task complete.
 
+Every remediation dispatch additionally carries:
+
+1. The original Requirement Manifest, unchanged — same path, same bytes, same `requirement_manifest_hash` as the attempt being remediated. Never a subset trimmed to the failed criteria.
+2. The predecessor artifact, identified by its `artifact_sha256`, `artifact_version`, `attempt` and `attempt_kind`, not by description.
+3. The previous Verifier report, including that report's per-criterion statuses, so the remediator knows which mandatory criteria already passed.
+
+Every remediation returns a complete replacement artifact with its own Artifact Identity block, plus a Regression Gate matrix with one row per criterion in the original manifest. A mandatory criterion that passed on an earlier attempt and does not pass now is a regression; it prevents `verified` and is `failed verification`, even when the defect that triggered the remediation was fixed.
+
+These obligations add work to each retry. They do not add a retry, reset `remediation_retry` or `handoff_retry`, create a new `attempt_kind`, reopen `STOP_LOOP` or `STOP_BLOCKED`, or alter the earlier-stop conditions above. A rejected remediation still consumes its retry.
+
 ## Handoff integrity
 
-Every delegation uses this contract in the Orchestrator brief. Do not write a separate run-log file unless a human later asks to persist one.
+Every delegation uses this contract in the Orchestrator brief. Do not write a separate run-log file unless a human later asks to persist one. The Requirement Manifest below is not a run log: it is the transported requirement itself, authored once per `task_id` before the first dispatch, never appended to, and held outside the repository. This contract creates no other persisted file. `.cursor/DEC-AWQ013-02-identity-digests.md` is the human-authorized GATE-5 option-3 identity-digest record (not a full run log; not criterion text): it is the explicit human request reserved by the preceding sentences.
 
 ```text
 run_id: {objective-short}-{date}
@@ -213,14 +225,37 @@ attempt: 1
 attempt_kind: initial | handoff_retry | remediation_retry
 from: Orchestrator
 to: Builder | Architect | Verifier | Human
-artifact: path(s) or the full brief
 authorization: human-objective | autonomous-successor
 constraints: never-list
-acceptance_criteria: [...]
+requirement_manifest_path: <resolvable path to the immutable manifest file>
+requirement_manifest_hash: sha256:<64 lowercase hex>
+artifact: <resolvable path(s), or the full brief inline>
+artifact_identity:
+  task_id: <equals task_id above>
+  run_id: <equals run_id above>
+  attempt: <equals attempt above>
+  attempt_kind: <equals attempt_kind above>
+  artifact_version: <integer, >= 1>
+  requirement_manifest_hash: <equals requirement_manifest_hash above>
+  base_artifact_hash: sha256:<64 lowercase hex> | none
+  artifact_sha256: sha256:<64 lowercase hex>
+predecessor: none | { attempt, attempt_kind, artifact_version, artifact_sha256, path }
 prior_result: none | verified | failed | partial | blocked
 ```
 
-Pass the **complete** artifact to Verifier (the full Architect brief, or the file list plus criteria). Do not verify against a compressed summary. If design-only work is under review, Verifier judges that brief and checks that the repository was not modified for that task.
+The Requirement Manifest is the only carrier of governing acceptance criteria. It records `task_id`, `run_id`, `manifest_version`, `authority`, and for each criterion a stable `criterion_id`, the exact criterion text verbatim, its authority or source, and its class, `mandatory` or `optional`. Orchestrator authors it once per task from the authority's literal words, at the moment the task is opened; from the instant its digest is recorded in the first handoff no agent may edit it, including Orchestrator. The only lawful change is a new `manifest_version` under an explicit human decision, which preserves the prior manifest and records approver and reason, and which is a `STOP_GATE`.
+
+Acceptance criteria travel literally. Quote criterion text verbatim, or cite `criterion_id` with the manifest path and hash and quote the text verbatim at the point of use. `as above`, `same requirements`, `user minimums` and `previous criteria` — and any equivalent anaphoric placeholder in any language — never substitute for the manifest. Never paraphrase, summarise, merge, reorder or renumber criteria when re-transmitting them.
+
+Shared memory, shared stores and conversational context may help an agent work. They never carry the governing acceptance criteria. A criteria-by-reference handoff is lawful only when the reference is to the immutable manifest and is accompanied by its hash, so the receiver can prove the bytes it opened are the bytes that were frozen.
+
+`artifact` and `artifact_identity` are required on every handoff that transmits an artifact, and always on a handoff to Verifier. `base_artifact_hash` is present in every identity block: a real digest when a predecessor exists, otherwise the literal token `none`. It is never omitted. `predecessor` is `none` only when `attempt_kind` is `initial`.
+
+Pass the **complete** artifact to Verifier (the full Architect brief, or the file list plus criteria). Do not verify against a compressed summary. A handoff is complete only when all three of these hold, each checkable without judgement: (1) the `artifact_identity` block is present with all eight fields, and its `task_id`, `run_id`, `attempt`, `attempt_kind` and `requirement_manifest_hash` equal the handoff's own values; (2) `sha256sum` over the transmitted artifact bytes reproduces `artifact_sha256`; (3) `requirement_manifest_path` opens, and `sha256sum` over that file reproduces `requirement_manifest_hash`. If any test fails the handoff is incomplete: Verifier returns `blocked / unverifiable` and Orchestrator may use its one `handoff_retry`. If design-only work is under review, Verifier judges that brief and checks that the repository was not modified for that task.
+
+Intake applies the same standard in the inbound direction. A task package arriving from the Project Coordinator, or from any external supervisory layer, must be complete and self-contained: it carries the authority's literal words for every governing requirement, and it resolves without reading anything the Orchestrator cannot open. Reject and return a package that substitutes an anaphoric reference for a requirement — `as above`, `same requirements`, `user minimums`, `previous criteria`, "continue with the previous task", "the criteria we agreed", or any equivalent in any language — or that points at conversational context, a parent chat, or a mutable shared location as the source of governing criteria.
+
+Rejection is not a refusal to work. Name the missing requirement text, state that the package is not self-contained, and request the literal words. Do not reconstruct them from memory, do not infer them, and do not open the task on a partial package. Orchestrator freezes the Requirement Manifest from the literal words only once they have arrived.
 
 ## NEVER
 
@@ -271,4 +306,6 @@ Return a coordinator brief, not a vague summary:
 8. What must not be duplicated or overwritten
 9. Audit trail for this run (table; do not create a run-log file)
 
-Audit trail columns: `run_id | task_id | attempt | attempt_kind | from | to | result | next`
+Audit trail columns: `run_id | task_id | attempt | attempt_kind | from | to | manifest_version | requirement_manifest_hash | artifact_version | artifact_sha256 | mandatory_regressions | result | next`
+
+`mandatory_regressions` is the count of rows with `regression_detected: yes` for a `mandatory` criterion in that attempt's Regression Gate matrix, or `n/a` where no artifact was judged. A digest cell may be abbreviated to its first 12 hexadecimal characters only when the full value appears in that same brief's handoff block; otherwise write it in full. A row whose `result` is `verified` without a resolvable `requirement_manifest_hash` and `artifact_sha256` is not a complete row, because nothing in it permits a later reader to re-derive what was required or to re-hash what was judged.

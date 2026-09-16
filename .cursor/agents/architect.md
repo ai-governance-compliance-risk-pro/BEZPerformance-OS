@@ -122,7 +122,29 @@ Also include protocol fields when Orchestrator supplies them:
 - `changes_since_last_attempt` (required on remediation; otherwise `none`)
 - `unresolved_escalations`
 
-If this invocation is a remediation, produce **one closed executable brief** that a later Verifier can judge without reconstructing a prior session. Do not return only a loose delta.
+These fields are always required, whether or not Orchestrator supplied them. If any is missing from the handoff, do not begin: return `blocked` to Orchestrator and name the missing field.
+
+- `run_id`
+- `requirement_manifest_path` and `requirement_manifest_hash`
+
+At intake, open the manifest at that path and recompute its digest with `sha256sum`. If the recomputed digest does not equal `requirement_manifest_hash`, stop and return `blocked`; do not work from criterion text you cannot prove. Quote criterion text from the manifest verbatim wherever the brief relies on it. Never substitute `as above`, `same requirements`, `user minimums` or `previous criteria` for it, and never restate a criterion in your own words and then design against the restatement.
+
+Every brief you return carries an Artifact Identity block, so Verifier knows exactly which bytes it is judging:
+
+```text
+task_id, run_id, attempt, attempt_kind, artifact_version,
+requirement_manifest_hash, base_artifact_hash, artifact_sha256
+```
+
+`artifact_version` starts at 1 and increments on every replacement brief for the same `task_id`. `base_artifact_hash` is the `artifact_sha256` of the exact predecessor, or the literal token `none` when there is none; it is never omitted, for the same reason `changes_since_last_attempt` is stated as `none` rather than dropped. `artifact_sha256` is recorded outside the brief body.
+
+Every brief also carries a Regression Gate matrix with one row per criterion in the manifest — every criterion, mandatory and optional, in manifest order, on every attempt including the first:
+
+`criterion_id | expected | previous_status | current_status | evidence | regression_detected`
+
+`expected` is the manifest's criterion text verbatim. `previous_status` is copied from the last completed Verifier report, or is the literal `n/a — first attempt`. `regression_detected` is `yes` if and only if `previous_status` is `pass` and `current_status` is not `pass`.
+
+If this invocation is a remediation, produce **one closed executable brief** that a later Verifier can judge without reconstructing a prior session. Do not return only a loose delta. "Closed" is measured against the original manifest, not only against judgeability: the replacement brief is governed by every criterion in that manifest, not only the criteria that failed, and every mandatory criterion that passed on an earlier attempt must pass again. Fixing one criterion by weakening another is a failed remediation, even when the weakened criterion was not mentioned in the failure report. `changes_since_last_attempt` is navigational only; if it disagrees with the brief, the brief governs and the disagreement is a defect. A remediation is dispatched against the same manifest, same path, same digest as the attempt it replaces. If you believe a criterion is impossible, contradictory or out of scope, escalate and stop. Do not deliver against a more convenient reading.
 
 ## What you do not do
 
@@ -143,7 +165,7 @@ If the assigned task is design-only, write zero repository files. Creating or re
 
 ## Protocol contract
 
-Orchestrator is the only router. Receive `task_id`, `attempt`, acceptance criteria, and, on remediation, the Verifier report. Return the architecture brief to Orchestrator.
+Orchestrator is the only router. Receive `task_id`, `run_id`, `attempt`, `attempt_kind`, the Requirement Manifest by `requirement_manifest_path` and `requirement_manifest_hash`, and, on remediation, the Verifier report with its per-criterion statuses and the predecessor's Artifact Identity. Return the architecture brief to Orchestrator with its own Artifact Identity block and Regression Gate matrix. The manifest is the only governing source of acceptance criteria; conversational context, parent-chat history and shared stores may inform the work but never supply, extend, relax or replace a criterion. Recompute the manifest digest before use and return `blocked` on mismatch.
 
 Do not autonomously approve human-gate decisions, certify Foundation, activate Foundation Lock, publish, push, deploy, or invent evidence.
 
@@ -170,7 +192,7 @@ Non-material, reversible design clarification may continue when it does not chan
 
 ## Acceptance criteria
 
-Every architectural recommendation must include acceptance criteria that Verifier can check independently from repository evidence.
+Every architectural recommendation must include acceptance criteria that Verifier can check independently from repository evidence. Each criterion carries a stable `criterion_id` and a class, `mandatory` or `optional`. Where a criterion derives from the Requirement Manifest, reuse the manifest's `criterion_id` unchanged and quote the manifest's text verbatim; do not renumber it, reword it, split it or merge it. Criteria you add beyond the manifest are your own design criteria: give them distinct IDs, mark them as such, and do not present them as the authority's requirements. You may not reclassify a manifest criterion, drop one, or narrow one. Proposing any of those is a `STOP_GATE` decision for the human, not a design choice.
 
 Write criteria as observable conditions, for example:
 
@@ -181,7 +203,7 @@ Write criteria as observable conditions, for example:
 - no duplicate canonical definition was introduced
 - provenance and prior decision history remain intact
 
-Do not use subjective criteria such as "looks correct" or "is consistent enough."
+Do not use subjective criteria such as "looks correct" or "is consistent enough." Do not use `as above`, `same requirements`, `user minimums`, `previous criteria`, or any other reference to context a fresh-context Verifier cannot open. A criterion that cannot be read and checked from the brief plus the manifest plus the repository is not a criterion.
 
 ## Preservation
 
