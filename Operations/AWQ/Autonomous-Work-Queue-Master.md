@@ -1,0 +1,698 @@
+---
+id: AWQ-MASTER
+title: Autonomous Work Queue Master
+version: "1.0"
+status: DRAFT
+owner: Operations
+durable_record: git-markdown
+transient_layers_non_authoritative: [cursor-projects, session-memory, agent-store]
+language_note: "subordinate to XDR-004 OPEN"
+mpg_ref: ../../BEZPerformance-OS-Master-Project-Goal-v1.0.md
+roadmap_ref: ../Roadmaps/Execution-Roadmap-v1.0.md
+created: "2026-09-16"
+updated: "2026-09-16"
+stale_after: "7 days for ACTIVE/BLOCKED/HUMAN_GATE"
+authority_class_of_this_document: New recommendation implemented under AWQ-009 (ESC-AWQ003-01 approved); ESC-AWQ003-02 not approved; this file is not approved project law
+---
+
+# Autonomous Work Queue Master v1.0
+
+Governed executable work for BEZPerformance-OS. Item tables in this file are the v1 durable records (two Git files for AWQ-009: this Master and the [Roadmap](../Roadmaps/Execution-Roadmap-v1.0.md)). Split per-item files would be a later versioned change.
+
+Portable links: [MPG-001](../../BEZPerformance-OS-Master-Project-Goal-v1.0.md), [Roadmap](../Roadmaps/Execution-Roadmap-v1.0.md), [ADR-0001](../../Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md), [XDR-004](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
+
+Standard portable Markdown links only (`[label](relative-path)` as the allowed syntax; no live example href). No wikilinks, Dataview, or required plugins.
+
+If session memory disagrees with this Git file, **Git wins**. Agents must not write `status` from memory without editing this file. Cursor Projects is transient coordination only.
+
+## 1. Closed AWQ state taxonomy (exactly ten)
+
+`DRAFT`, `PROPOSED`, `AUTHORIZED`, `ACTIVE`, `NEEDS_VERIFICATION`, `BLOCKED`, `HUMAN_GATE`, `COMPLETE`, `CANCELLED`, `SUPERSEDED`
+
+Do not add, merge, or rename these names in v1.
+
+`STOP_GATE`, `STOP_BLOCKED`, `STOP_LOOP`, `STOP_DONE` are **run/cycle outcomes**, not item `status` values. Record them on `outcome`.
+
+**Initial state:** new item `status` MUST be `DRAFT` or `PROPOSED`. MUST NOT be `ACTIVE`. Creating `AUTHORIZED`/`COMPLETE`/other non-initial states as the first status of a new item is invalid.
+
+**Instance identity:** every item has `awq_id` (family) and `instance_id` (unique). Same `awq_id` may have multiple instances. Reuse of `instance_id` is forbidden.
+
+## 2. Permitted transitions (sole closed set)
+
+This table is the **only** permitted-transition set. Unknown `from→to` is forbidden. Ambiguous/implicit transitions are invalid.
+
+Authority classes (exactly one on every permitted row): `autonomous` | `evidence-dependent` | `verifier-controlled` | `human-authorized`. Forbidden rows use `—`.
+
+| From | To | Permitted? | Authority class | Evidence / gate |
+|---|---|---|---|---|
+| (create) | DRAFT | yes | autonomous | Orchestrator/Architect may open a draft record in Git **only after** AWQ Master exists and creation is in-scope authorized work |
+| (create) | PROPOSED | yes | human-authorized or autonomous if human objective already named the item | Must not skip DRAFT if human has not proposed |
+| (create) | ACTIVE | **no** | — | Initial ACTIVE forbidden |
+| DRAFT | PROPOSED | **mandatory path** | autonomous (specialist ready) or human-authorized | Item has objective, source/reason, verification requirement stub |
+| DRAFT | CANCELLED | yes | human-authorized | Semantic: abandoned before proposal |
+| DRAFT | SUPERSEDED | yes | human-authorized | Replaced by another instance/id before proposal |
+| DRAFT | HUMAN_GATE | yes | evidence-dependent | Material decision needed before even proposing |
+| PROPOSED | HUMAN_GATE | **mandatory path available** | evidence-dependent | GATE_CHECK classifies material/irreversible |
+| PROPOSED | AUTHORIZED | **only explicit authorization** | human-authorized | Named human or human-objective authorization recorded (`authority`, `authorization_locator`) |
+| PROPOSED | ACTIVE | **NOT permitted** | — | Must not skip AUTHORIZED |
+| PROPOSED | CANCELLED | yes | human-authorized | Explicit cancel |
+| PROPOSED | SUPERSEDED | yes | human-authorized | Explicit supersession + successor `instance_id` |
+| AUTHORIZED | ACTIVE | **mandatory path** | autonomous | Orchestrator DELEGATE after GATE_CHECK pass; no new material decision |
+| AUTHORIZED | HUMAN_GATE | yes | evidence-dependent | New gate discovered before execute |
+| AUTHORIZED | CANCELLED | yes | human-authorized | |
+| AUTHORIZED | SUPERSEDED | yes | human-authorized | |
+| AUTHORIZED | BLOCKED | yes | evidence-dependent | Dependency/evidence missing before start |
+| ACTIVE | NEEDS_VERIFICATION | **required support** | autonomous | Builder/Architect returned; Orchestrator VERIFY |
+| ACTIVE | BLOCKED | **required support** | evidence-dependent | Missing source/access; do not invent |
+| ACTIVE | HUMAN_GATE | **required support** | evidence-dependent | Material decision during execute |
+| ACTIVE | CANCELLED | yes | human-authorized | |
+| ACTIVE | SUPERSEDED | yes | human-authorized | |
+| NEEDS_VERIFICATION | COMPLETE | **required support** | verifier-controlled | Verifier overall `verified`; all mandatory pass |
+| NEEDS_VERIFICATION | ACTIVE | **when remediation is authorized** | verifier-controlled then autonomous | Verifier `failed`/`partial` + retries remain + GATE_CHECK allows remediator |
+| NEEDS_VERIFICATION | BLOCKED | **required support** | verifier-controlled | Verifier `blocked / unverifiable` for missing evidence |
+| NEEDS_VERIFICATION | HUMAN_GATE | **required support** | verifier-controlled | Verification implies human decision |
+| NEEDS_VERIFICATION | CANCELLED | yes | human-authorized | Explicit human cancel during verification; not implicit from Verifier fail |
+| NEEDS_VERIFICATION | SUPERSEDED | yes | human-authorized | Explicit human supersession + `superseded_by` instance_id; not implicit from Verifier fail |
+| BLOCKED | {blocked_restore_state} | only if blocker demonstrably resolved | evidence-dependent | Restore target set on entry per BLOCKED restore; evidence fields required |
+| BLOCKED | HUMAN_GATE | **must be available** | evidence-dependent | Human intervention required to clear |
+| BLOCKED | CANCELLED | yes | human-authorized | |
+| BLOCKED | SUPERSEDED | yes | human-authorized | |
+| HUMAN_GATE | AUTHORIZED | **only explicit human authorization** | human-authorized | Locator required |
+| HUMAN_GATE | CANCELLED | **required support** | human-authorized | |
+| HUMAN_GATE | SUPERSEDED | **required support** | human-authorized | |
+| HUMAN_GATE | ACTIVE | **no** | — | Must pass AUTHORIZED |
+| COMPLETE, CANCELLED, SUPERSEDED | * | **no** (terminal) | — | History preserved; amendments are append-only notes, not status revival |
+
+### BLOCKED restore
+
+Field `blocked_restore_state` is set **when entering BLOCKED** to one of: `AUTHORIZED`, `ACTIVE`, `NEEDS_VERIFICATION`, `PROPOSED`. Defaults:
+
+- entered from ACTIVE → restore `ACTIVE`
+- entered from NEEDS_VERIFICATION → restore `NEEDS_VERIFICATION`
+- entered from AUTHORIZED → restore `AUTHORIZED`
+- entered from PROPOSED → restore `PROPOSED`
+
+Valid leave-BLOCKED transitions are **only** the table rows from BLOCKED (restore, HUMAN_GATE, CANCELLED, SUPERSEDED). Restore evidence: `blocker_id`, `blocker_cleared_evidence` (path + digest or command output), `cleared_by`, `cleared_at`. Orchestrator must not send Builder to invent evidence.
+
+### Terminal index (derived from the table; not a second permission list)
+
+`COMPLETE`, `CANCELLED`, `SUPERSEDED` are terminal. Terminal rows do not leave those states.
+
+Legitimate CANCELLED (all **human-authorized**): DRAFT, PROPOSED, AUTHORIZED, ACTIVE, NEEDS_VERIFICATION, BLOCKED, HUMAN_GATE. Not from COMPLETE or SUPERSEDED.
+
+Legitimate SUPERSEDED (all **human-authorized**; requires `superseded_by` instance_id): DRAFT, PROPOSED, AUTHORIZED, ACTIVE, NEEDS_VERIFICATION, BLOCKED, HUMAN_GATE. Not from COMPLETE or CANCELLED.
+
+COMPLETE only from NEEDS_VERIFICATION via **verifier-controlled** pass (no COMPLETE from ACTIVE).
+
+## 3. Autonomous planning cycle
+
+Exact cycle:
+
+Observe → Generate Work → Prioritize → Authorize/Route → Execute → Verify → Learn → Replan.
+
+MPG-001 §14 extra steps (Compare Current State, Detect Gaps, Update Memory, Reassess Roadmap) fold into Observe / Generate Work / Learn / Replan without renaming these steps.
+
+| Step | Owner | AWQ status typically | Autonomous? |
+|---|---|---|---|
+| Observe | Orchestrator | n/a / scan ACTIVE+BLOCKED+Roadmap | yes, read-only |
+| Generate Work | Orchestrator (may ask Architect) | creates DRAFT or PROPOSED only | yes for drafts; not ACTIVE |
+| Prioritize | Orchestrator using MPG-001 §6 | field `priority` | yes within authorized strategy |
+| Authorize/Route | Human and/or Orchestrator GATE_CHECK | PROPOSED→AUTHORIZED or PROPOSED→HUMAN_GATE; AUTHORIZED→ACTIVE | **not** autonomous for material gates |
+| Execute | Architect or Builder | ACTIVE | yes if authorized successor |
+| Verify | Verifier | NEEDS_VERIFICATION | verifier-controlled |
+| Learn | Orchestrator + optional Architect | no silent Git overwrite of COMPLETE history | lessons may be proposed; persist only if authorized |
+| Replan | Orchestrator | Roadmap operational adjust or new DRAFT items | yes inside authorized strategy; material → HUMAN_GATE |
+
+**STOP_GATE vs STOP_BLOCKED vs STOP_LOOP vs STOP_DONE** (cycle/outcome, not `status`):
+
+- **STOP_GATE:** cycle pauses because a **human decision** is required. Item → `HUMAN_GATE`. Do not implement the decision. Other independent authorized items may continue.
+- **STOP_BLOCKED:** cycle pauses because **required evidence/access is missing**; inventing it is forbidden. Item → `BLOCKED`. Verifier `blocked / unverifiable` for missing evidence maps here.
+- **STOP_LOOP:** retries exhausted or identical defect repeated — Orchestrator cycle stop, not an AWQ `status`. Record on `outcome`. Item typically `HUMAN_GATE` or stays `NEEDS_VERIFICATION` until human CANCELLED/SUPERSEDED. Historical AWQ-003 STOP_LOOP instances stay closed; **do not reset counters**.
+- **STOP_DONE:** cycle completed with required verification.
+- **Autonomous progression** continues only while GATE_CHECK authorizes, evidence exists, and item is AUTHORIZED or ACTIVE (or NEEDS_VERIFICATION remediation authorized).
+
+## 4. XDR-004
+
+XDR-004 remains **OPEN**. `language_note` is subordinate to XDR-004. This Master does not establish a project-wide language policy, close XDR-004, or amend BP01-D07. See [XDR-004](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
+
+## 5. Cursor Projects ↔ Git synchronization
+
+| Store | Role |
+|---|---|
+| AWQ Master in Git | Durable operational state |
+| Cursor Projects / coordinator notes / agent store | Transient coordination state |
+| Shared memory / task lists | May **mirror or consume** AWQ fields (`status`, `next_action`, `assigned_role`) |
+
+**Anti-override:** Git wins. Agents MUST NOT write Git `status` from memory without opening this Master. Stores may lag; lag is stale-state, not authority.
+
+**Synchronization:** Pull Git before acting. Push of AWQ Master is a human/repo workflow (AWQ-009 Builder does not push). Mirror refresh is one-way Git → Projects.
+
+## 6. Integrity and stale-state controls
+
+| Control | Rule |
+|---|---|
+| Update ownership | Only the `assigned_role` for the current status class may edit operational fields, via Git: Orchestrator routes; Architect/Builder update execution evidence while ACTIVE; Verifier does not edit Master to self-pass (Verifier reports live outside or in `evidence` appended by Orchestrator after verification). Human edits HUMAN_GATE outcomes. |
+| Verification requirements | No COMPLETE without Verifier `verified` against immutable Requirement Manifest when the item has one. |
+| Stale-state detection | `updated` older than `stale_after` (default: 7 days for ACTIVE/BLOCKED/HUMAN_GATE) OR Cursor mirror `status` ≠ Git `status` → flag `stale: true`; Observe step must list stale items. |
+| Synchronization | Pull Git before acting. Push is human/repo workflow. Mirror refresh is one-way Git → Projects. |
+| Completed-task history | COMPLETE/CANCELLED/SUPERSEDED rows remain in Master; never delete; never rewrite `status` backward. |
+| Session memory override protection | Handoffs must cite Git paths + hashes. Conversational “the item is ACTIVE” is unverified. |
+
+## 7. Item record schema (minimum fields)
+
+| Field | Meaning |
+|---|---|
+| `awq_id` | Family ID, e.g. AWQ-003 |
+| `instance_id` | Unique instance |
+| `title` | Short title |
+| `objective` | Outcome |
+| `source_reason` | source/reason |
+| `priority` | integer or MPG rank |
+| `status` | one of the ten states |
+| `execution_mode` | `DESIGN-ONLY` \| `IMPLEMENT` \| `VERIFY` \| `HYBRID` |
+| `authority` | who authorized; class of last transition |
+| `dependencies` | other instance_ids / objective_ids |
+| `blockers` | list; empty if none |
+| `human_gate` | true/false + decision text |
+| `assigned_role` | Orchestrator \| Architect \| Builder \| Verifier \| Human |
+| `verification_requirement` | what Verifier must check |
+| `evidence` | paths, digests, commands |
+| `related_mpg_adr_xdr` | IDs |
+| `created` / `updated` / `completed` | dates (ISO) |
+| `outcome` | `STOP_GATE` \| `STOP_BLOCKED` \| `STOP_LOOP` \| `STOP_DONE` \| empty |
+| `next_action` | concrete next step |
+
+Additional fields used here: `attempt`, `attempt_kind`, `requirement_manifest_hash`, `authorization_locator`, `blocked_restore_state`, `superseded_by`, `historical_flag`, `git_trace`, `stale`.
+
+## 8. Migration map AWQ-001 … AWQ-013
+
+Legend: `git_trace` = commit/message/file in `/workspace` at baseline HEAD `9e80a9c687b5275684aa470cc6a960b6c47ee052`. `no_git_record` = do not invent body, title, or objective.
+
+Two AWQ-003 rows are mandatory. Historical STOP_LOOP is not reopened. NEW AWQ-003 remains DESIGN-ONLY and separately identifiable.
+
+| awq_id | instance_id | git_trace | mapping notes |
+|---|---|---|---|
+| AWQ-001 | AWQ-001-UNRECORDED | no_git_record | placeholder; `historical_flag: true`; no fabricated title/objective |
+| AWQ-002 | AWQ-002-UNRECORDED | no_git_record | same |
+| AWQ-003 | AWQ-003-HIST-STOP_LOOP | no_git_record | closed historical loop; not this design run |
+| AWQ-003 | AWQ-003-20260916-ops-planning | no_git_record (design in agent store) | NEW governed DESIGN-ONLY item; design verified 20/20 outside git; not a reopen |
+| AWQ-004 | AWQ-004-UNRECORDED | no_git_record | placeholder |
+| AWQ-005 | AWQ-005-UNRECORDED | no_git_record | placeholder |
+| AWQ-006 | AWQ-006-UNRECORDED | no_git_record | placeholder |
+| AWQ-007 | AWQ-007-UNRECORDED | no_git_record | placeholder |
+| AWQ-008 | AWQ-008-git-1343c49 | git_trace — ADR-0001 naming; commit `1343c49` | git-backed; mapped COMPLETE on commit evidence; Architect/Builder do not recertify |
+| AWQ-009 | AWQ-009-20260916-ops-planning-impl | no_git_record at baseline; this Master is the implementation | Brief §3.14 recommended `AWQ-009-UNAUTH-IMPL-PLANNING-FILES` while unauthorized. Kate 2026-09-16 APPROVE ESC-AWQ003-01 authorized implementation. Operational status follows AUTHORIZED→ACTIVE after GATE_CHECK. `instance_id` is unique and is not the unauthorized label. |
+| AWQ-010 | AWQ-010-UNRECORDED | no_git_record | placeholder |
+| AWQ-011 | AWQ-011-UNRECORDED | no_git_record | placeholder |
+| AWQ-012 | AWQ-012-UNRECORDED | no_git_record | placeholder |
+| AWQ-013 | AWQ-013-design-store | no_git_record (design files not in git) | extra-repo design; not SoT |
+| AWQ-013 | AWQ-013-git-9e80a9c | git_trace — commit `9e80a9c` GATE-1+GATE-5 | git-implemented protocol; do not recertify Foundation |
+
+## 9. Embedded item records
+
+### AWQ-001-UNRECORDED
+
+```yaml
+awq_id: AWQ-001
+instance_id: AWQ-001-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder; no human completion record in git
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-002-UNRECORDED
+
+```yaml
+awq_id: AWQ-002
+instance_id: AWQ-002-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder; no human completion record in git
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-003-HIST-STOP_LOOP
+
+```yaml
+awq_id: AWQ-003
+instance_id: AWQ-003-HIST-STOP_LOOP
+title: ""
+objective: ""
+source_reason: no repository record at baseline; historical STOP_LOOP cycles remain closed
+priority: ""
+status: CANCELLED
+execution_mode: ""
+authority: human-authorized historical close (migration mapping); not reopened
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Do not reopen; do not reset counters
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: STOP_LOOP
+next_action: none — loop closed
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-003-20260916-ops-planning
+
+```yaml
+awq_id: AWQ-003
+instance_id: AWQ-003-20260916-ops-planning
+title: Persistent operational planning model (DESIGN-ONLY)
+objective: Produce verified Architect brief v2 for later AWQ-009 implementation without treating the brief as project law
+source_reason: NEW governed AWQ-003 under published AWQ-013; not a reopen of HIST STOP_LOOP
+priority: 1
+status: COMPLETE
+execution_mode: DESIGN-ONLY
+authority: human-objective DESIGN-ONLY; last completion transition verifier-controlled (design verified 20/20)
+dependencies: [AWQ-013-git-9e80a9c]
+blockers: []
+human_gate: false — ESC-AWQ003-02 remains unapproved (brief is not law)
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier of architect-brief-awq-003-v2.md against AWQ-003 Requirement Manifest
+evidence: "store path architect-brief-awq-003-v2.md sha256 e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a; design verified 20/20; 0 mandatory regressions"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, XDR-004]
+created: "2026-09-16"
+updated: "2026-09-16"
+completed: "2026-09-16"
+outcome: STOP_DONE
+next_action: none on this DESIGN-ONLY instance; implementation is AWQ-009
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+attempt: 2
+attempt_kind: remediation_retry
+requirement_manifest_hash: sha256:0f167adcc0f9739a23cde8b7dee48ee73745adac4aab65798ae28efc395d4c65
+authorization_locator: AWQ-003 DESIGN-ONLY human-objective (not ESC-AWQ003-02)
+```
+
+### AWQ-004-UNRECORDED
+
+```yaml
+awq_id: AWQ-004
+instance_id: AWQ-004-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-005-UNRECORDED
+
+```yaml
+awq_id: AWQ-005
+instance_id: AWQ-005-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-006-UNRECORDED
+
+```yaml
+awq_id: AWQ-006
+instance_id: AWQ-006-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-007-UNRECORDED
+
+```yaml
+awq_id: AWQ-007
+instance_id: AWQ-007-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-008-git-1343c49
+
+```yaml
+awq_id: AWQ-008
+instance_id: AWQ-008-git-1343c49
+title: Agents directory canonical casing (git-backed)
+objective: ""
+source_reason: git_trace — ADR-0001 line on AWQ-008; commit 1343c49 scaffolding/Agents casing
+priority: 1
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: git-backed mapping; not recertified by this Master
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent verification of that commit remains outside this AWQ-009 implementation
+evidence: "git commit 1343c49; ADR-0001 Naming section cites AWQ-008"
+related_mpg_adr_xdr: [ADR-0001, MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: STOP_DONE
+next_action: none
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: git_trace
+```
+
+Title is taken from existing git/ADR evidence (Agents casing / AWQ-008), not invented work-product for unrecorded IDs.
+
+### AWQ-009-20260916-ops-planning-impl
+
+```yaml
+awq_id: AWQ-009
+instance_id: AWQ-009-20260916-ops-planning-impl
+title: Implement persistent operational planning files
+objective: Create Operations/Roadmaps/Execution-Roadmap-v1.0.md and Operations/AWQ/Autonomous-Work-Queue-Master.md per verified AWQ-003 v2 without treating the brief as project law
+source_reason: Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation; DO NOT APPROVE ESC-AWQ003-02
+priority: 1
+status: ACTIVE
+execution_mode: IMPLEMENT
+authority: human-authorized (Kate ESC-AWQ003-01); last transition AUTHORIZED→ACTIVE autonomous after GATE_CHECK
+dependencies: [AWQ-003-20260916-ops-planning, OBJ-001]
+blockers: []
+human_gate: false
+assigned_role: Builder
+verification_requirement: Independent Verifier against AWQ-009 Requirement Manifest sha256 b794d698475c2e96507ed34e60e6c4bbad7f7624669838cc5a7c340cfbd2818c and bound design sha256 e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a
+evidence: "working tree files under Operations/; Builder report in agent store; no commit in this Builder attempt"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, XDR-004]
+created: "2026-09-16"
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: Orchestrator VERIFY after Builder return; do not self-complete
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record at baseline 9e80a9c
+attempt: 1
+attempt_kind: initial
+requirement_manifest_hash: sha256:b794d698475c2e96507ed34e60e6c4bbad7f7624669838cc5a7c340cfbd2818c
+authorization_locator: "Project Owner Kate 2026-09-16 APPROVE ESC-AWQ003-01; authorize AWQ-009 implementation"
+```
+
+Brief §3.14 `instance_id` `AWQ-009-UNAUTH-IMPL-PLANNING-FILES` described the unauthorized state. That label is **not** reused as `instance_id` after Kate’s authorization. No second AWQ-009 row is opened.
+
+### AWQ-010-UNRECORDED
+
+```yaml
+awq_id: AWQ-010
+instance_id: AWQ-010-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-011-UNRECORDED
+
+```yaml
+awq_id: AWQ-011
+instance_id: AWQ-011-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-012-UNRECORDED
+
+```yaml
+awq_id: AWQ-012
+instance_id: AWQ-012-UNRECORDED
+title: ""
+objective: ""
+source_reason: no repository record at baseline
+priority: ""
+status: SUPERSEDED
+execution_mode: ""
+authority: migration-placeholder
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Human
+verification_requirement: Human must supply history before any operational reuse
+evidence: no_git_record
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: ""
+next_action: none — unrecorded; do not fabricate
+historical_flag: true
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+### AWQ-013-design-store
+
+```yaml
+awq_id: AWQ-013
+instance_id: AWQ-013-design-store
+title: ""
+objective: ""
+source_reason: historical design COMPLETE in store; not SoT; design files not in git
+priority: ""
+status: COMPLETE
+execution_mode: DESIGN-ONLY
+authority: extra-repo design record; Git AWQ-013-git-9e80a9c is durable published protocol
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Extra-repo; not used as operational SoT
+evidence: extra-repo store; no design files in git
+related_mpg_adr_xdr: [MPG-001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: STOP_DONE
+next_action: none — not SoT
+historical_flag: true
+superseded_by: AWQ-013-git-9e80a9c
+blocked_restore_state: ""
+stale: false
+git_trace: no_git_record
+```
+
+Title/objective left empty except where git/store mapping already named the family; no invented design-body.
+
+### AWQ-013-git-9e80a9c
+
+```yaml
+awq_id: AWQ-013
+instance_id: AWQ-013-git-9e80a9c
+title: Agent contracts GATE-1 and identity-digest GATE-5 (git-backed)
+objective: ""
+source_reason: git_trace — commit 9e80a9c GATE-1+GATE-5
+priority: 1
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: published protocol at baseline; this Master does not recertify Foundation
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Existing reports outside this brief; Architect does not certify here
+evidence: "git commit 9e80a9c687b5275684aa470cc6a960b6c47ee052"
+related_mpg_adr_xdr: [MPG-001, ADR-0001]
+created: ""
+updated: "2026-09-16"
+completed: ""
+outcome: STOP_DONE
+next_action: none
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: git_trace
+```
+
+Title is taken from the existing git commit subject/GATE labels, not a new certification claim.
+
+## 10. History (append-only)
+
+| date | change | actor |
+|---|---|---|
+| 2026-09-16 | Initial DRAFT Master created under authorized AWQ-009. Brief treated as New recommendation, not project law. ESC-AWQ003-02 unapproved. HIST STOP_LOOP not reopened. | Builder (ACTIVE AWQ-009) |
