@@ -18,7 +18,7 @@ approved_text_sha256: "605750664018a89045d2b2ac5898707a7d0ea55ff11ba34985a4a130b
 effective_date: "2026-09-14"
 foundation_dependency_status: Uncertified
 foundation_lock: Inactive
-adr_0001_status: Proposed
+adr_0001_status: Approved
 xdr_001_status: Open
 xdr_004_status: Open
 ---

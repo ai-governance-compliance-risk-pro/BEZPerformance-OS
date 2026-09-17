@@ -10,7 +10,7 @@ language_note: "subordinate to XDR-004 OPEN"
 mpg_ref: ../../BEZPerformance-OS-Master-Project-Goal-v1.0.md
 roadmap_ref: ../Roadmaps/Execution-Roadmap-v1.0.md
 created: "2026-09-16"
-updated: "2026-09-16"
+updated: "2026-09-17"
 stale_after: "7 days for ACTIVE/BLOCKED/HUMAN_GATE"
 authority_class_of_this_document: "Official operational planning model; ESC-AWQ003-02 APPROVED 2026-09-16 by Project Owner (Kate); files implemented under AWQ-009 after ESC-AWQ003-01; YAML document status remains DRAFT; exclusions and evolvability as registered below"
 ---
@@ -33,7 +33,7 @@ If session memory disagrees with this Git file, **Git wins**. Agents must not wr
 - `decision_date`: 2026-09-16
 - Manifest (only AC carrier): `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/esc-awq003-02-20260916/requirement-manifest.md` `sha256:7df0cd0f96b76148e482d6af41886c33ca59dc0f707f56807ccfae6aa005fb29`
 - Bound verified design: `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-003-20260916/architect-brief-awq-003-v2.md` `sha256:e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a`
-- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` remains `COMPLETE` (not reopened) at Git `HEAD` `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02`
+- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` remains `COMPLETE` (not reopened) at AWQ-009 COMPLETE reconciliation commit `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02` (not current origin/main HEAD; current Git SoT HEAD is `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e`)
 
 `criterion_id` AC-ESC02-001 (path and hash above), exact criterion text:
 
@@ -272,9 +272,9 @@ XDR-004 remains **OPEN**. `language_note` is subordinate to XDR-004. This Master
 
 Additional fields used here: `attempt`, `attempt_kind`, `requirement_manifest_hash`, `authorization_locator`, `blocked_restore_state`, `superseded_by`, `historical_flag`, `git_trace`, `stale`.
 
-## 8. Migration map AWQ-001 … AWQ-013
+## 8. Migration map AWQ-001 … AWQ-014
 
-Legend: `git_trace` = commit/message/file in `/workspace` at current Git SoT HEAD `1619c587a0f601a1c356b069c4003785cf8f7f7a` (origin/main). Pre-implementation parent baseline remains `9e80a9c687b5275684aa470cc6a960b6c47ee052`. `no_git_record` = do not invent body, title, or objective.
+Legend: `git_trace` = commit/message/file in `/workspace` at current Git SoT HEAD `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e` (origin/main). AWQ-009 files were first published at `1619c587a0f601a1c356b069c4003785cf8f7f7a`. Pre-implementation parent baseline remains `9e80a9c687b5275684aa470cc6a960b6c47ee052`. `no_git_record` = do not invent body, title, or objective.
 
 Two AWQ-003 rows are mandatory. Historical STOP_LOOP is not reopened. NEW AWQ-003 remains DESIGN-ONLY and separately identifiable.
 
@@ -295,6 +295,7 @@ Two AWQ-003 rows are mandatory. Historical STOP_LOOP is not reopened. NEW AWQ-00
 | AWQ-012 | AWQ-012-UNRECORDED | no_git_record | placeholder |
 | AWQ-013 | AWQ-013-design-store | no_git_record (design files not in git) | extra-repo design; not SoT |
 | AWQ-013 | AWQ-013-git-9e80a9c | git_trace — commit `9e80a9c` GATE-1+GATE-5 | git-implemented protocol; do not recertify Foundation |
+| AWQ-014 | AWQ-014-20260916-obj005-docs-hygiene | git_trace — RECORD-ONLY hygiene on parent baseline `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e`; this instance COMPLETE after Verifier `verified` (attempt 1) | NEW governed IMPLEMENT item; human-authorized 2026-09-17; not a reopen of AWQ-009; OBJ-003–010 remain unauthorized |
 
 ## 9. Embedded item records
 
@@ -779,6 +780,41 @@ git_trace: git_trace
 
 Title is taken from the existing git commit subject/GATE labels, not a new certification claim.
 
+### AWQ-014-20260916-obj005-docs-hygiene
+
+```yaml
+awq_id: AWQ-014
+instance_id: AWQ-014-20260916-obj005-docs-hygiene
+title: RECORD-ONLY docs hygiene vs Git-established ADR-0001 and SoT HEAD
+objective: Reconcile demonstrably stale documentary records (MPG adr_0001_status; incorrectly stale Operations HEAD locators) with already-approved Git truth without creating architecture, policy, strategy, or authority
+source_reason: Project Owner Kate 2026-09-17 authorize creation and execution of proposed AWQ-014 AWQ-014-20260916-obj005-docs-hygiene; RECORD-ONLY
+priority: 4
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (Verifier overall verified / complete, condition 8, attempt 1); prior ACTIVE→NEEDS_VERIFICATION autonomous; AUTHORIZED→ACTIVE autonomous; PROPOSED→AUTHORIZED human-authorized (Kate 2026-09-17)
+dependencies: [OBJ-005]
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier against AWQ-014 Requirement Manifest sha256 ddf7e3a65749ae235e63c6c0b3b46ee9a49b30d3c6e04cd9615163172e54987c; prove old→evidence→new for every changed field; preserve intentional historical locators; AC-014-004 never-list; XDR-004 OPEN; Foundation Uncertified / Lock Inactive; OBJ-003–010 unauthorized
+evidence: "parent baseline git rev-parse origin/main = bddfb4cb5f2dda0e0dd4b895de12bc08f851054e; ADR-0001 YAML status Approved at commit 129845126cc564afaa00cfc75f7de80c778ffd92; MPG YAML adr_0001_status Proposed→Approved; incorrectly stale HEAD locators corrected to bddfb4c; Verifier report /cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-014-20260916/verifier-report-attempt-1.md overall verified/complete 6/6 condition 8; artifact_sha256 960d8319e26a5c3a52948e3612a44e3583c73a33a38a92950f0117d04cd7ac99 (pre-COMPLETE concat of three files); one local commit after verified; DO NOT push"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, XDR-004]
+created: "2026-09-17"
+updated: "2026-09-17"
+completed: "2026-09-17"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); publication/push remains a human gate
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: bddfb4cb5f2dda0e0dd4b895de12bc08f851054e
+attempt: 1
+attempt_kind: initial
+requirement_manifest_hash: sha256:ddf7e3a65749ae235e63c6c0b3b46ee9a49b30d3c6e04cd9615163172e54987c
+authorization_locator: "Project Owner Kate 2026-09-17 authorize creation and execution of proposed AWQ-014; manifest /cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-014-20260916/awq-014-requirement-manifest.md sha256:ddf7e3a65749ae235e63c6c0b3b46ee9a49b30d3c6e04cd9615163172e54987c"
+```
+
 ## 10. History (append-only)
 
 | date | change | actor |
@@ -787,3 +823,9 @@ Title is taken from the existing git commit subject/GATE labels, not a new certi
 | 2026-09-16 | AWQ-009-20260916-ops-planning-impl ACTIVE→NEEDS_VERIFICATION (autonomous). Published Git SoT HEAD origin/main `1619c587a0f601a1c356b069c4003785cf8f7f7a`; implementation independently verified (attempt 1 and attempt 2 published-state). Schema unchanged. | Orchestrator |
 | 2026-09-16 | AWQ-009-20260916-ops-planning-impl NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 10/10 mandatory pass; 0 mandatory regressions. ESC-AWQ003-02 still unapproved; files remain New recommendation, not project law. | Orchestrator after Verifier |
 | 2026-09-16 | ESC-AWQ003-02 registered APPROVED: Project Owner (Kate); official operational planning model; scope AC-ESC02-002; evolvability AC-ESC02-003; exclusions AC-ESC02-004; traceability AWQ-003 v2 `e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a` and AWQ-009 COMPLETE at `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02`. AWQ-003 DESIGN-ONLY and AWQ-009 remain COMPLETE; HIST STOP_LOOP not reopened; no new AWQ family/item; taxonomy/transitions unchanged. | Builder (ESC-AWQ003-02) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene (create)→DRAFT (autonomous). Human objective already named the item; Git evidence `git rev-parse HEAD` / `origin/main` = `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e`. Taxonomy unchanged. | Builder (AWQ-014 attempt 1) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene DRAFT→PROPOSED (autonomous). Objective, source/reason, and verification_requirement stub recorded. Manifest sha256 `ddf7e3a65749ae235e63c6c0b3b46ee9a49b30d3c6e04cd9615163172e54987c`. | Builder (AWQ-014 attempt 1) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene PROPOSED→AUTHORIZED (human-authorized). Locator: Project Owner Kate 2026-09-17 authorize creation and execution of proposed AWQ-014; AC-014-001. | Builder (AWQ-014 attempt 1) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene AUTHORIZED→ACTIVE (autonomous). Orchestrator DELEGATE to Builder; GATE_CHECK: RECORD-ONLY; no new material decision. | Builder (AWQ-014 attempt 1) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene ACTIVE→NEEDS_VERIFICATION (autonomous). Builder returned RECORD-ONLY edits; working tree dirty; no commit; Verifier has not judged. AWQ-009 remains COMPLETE. OBJ-003–010 remain `implementation_authorized: false`. | Builder (AWQ-014 attempt 1) |
+| 2026-09-17 | AWQ-014-20260916-obj005-docs-hygiene NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 6/6 mandatory pass; 0 mandatory regressions; condition 8. Exactly one local commit; working tree clean; DO NOT push. OBJ-003–010 remain unauthorized. AWQ-009 remains COMPLETE. | Orchestrator after Verifier |
