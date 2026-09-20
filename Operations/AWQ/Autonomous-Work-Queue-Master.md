@@ -19,7 +19,7 @@ authority_class_of_this_document: "Official operational planning model; ESC-AWQ0
 
 Governed executable work for BEZPerformance-OS. Item tables in this file are the v1 durable records (two Git files for AWQ-009: this Master and the [Roadmap](../Roadmaps/Execution-Roadmap-v1.0.md)). Split per-item files would be a later versioned change.
 
-Portable links: [MPG-001](../../BEZPerformance-OS-Master-Project-Goal-v1.0.md), [Roadmap](../Roadmaps/Execution-Roadmap-v1.0.md), [ADR-0001](../../Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md), [XDR-004](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
+Portable links: [MPG-001](../../BEZPerformance-OS-Master-Project-Goal-v1.0.md), [Roadmap](../Roadmaps/Execution-Roadmap-v1.0.md), [ADR-0001](../../Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md), [ADR-0002](../../Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md), [XDR-004](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
 
 Standard portable Markdown links only (`[label](relative-path)` as the allowed syntax; no live example href). No wikilinks, Dataview, or required plugins.
 
@@ -871,3 +871,4 @@ authorization_locator: "Project Owner Kate 2026-09-20 authorize AWQ-015 as a NEW
 | 2026-09-20 | AWQ-015-obj005-remaining-docs-hygiene AUTHORIZED→ACTIVE (autonomous). Orchestrator DELEGATE to Builder; GATE_CHECK: RECORD-ONLY remaining OBJ-005; Cloud Agents PROHIBITED. | Builder (AWQ-015 attempt 1) |
 | 2026-09-20 | AWQ-015-obj005-remaining-docs-hygiene ACTIVE→NEEDS_VERIFICATION (autonomous). Builder returned RECORD-ONLY CURRENT_STALE edits; working tree dirty; no commit; Verifier has not judged. AWQ-014 remains COMPLETE. OBJ-003–010 remain `implementation_authorized: false`. | Builder (AWQ-015 attempt 1) |
 | 2026-09-20 | AWQ-015-obj005-remaining-docs-hygiene NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 6/6 mandatory pass; 0 mandatory regressions. Exactly one local commit; working tree clean; DO NOT push. OBJ-003–010 remain unauthorized. AWQ-014 remains COMPLETE. OBJ-005 remains deferred. | Orchestrator after Verifier |
+| 2026-09-20 | ADR-0002 registered APPROVED: Project Owner (Kate); hybrid execution/resilience architecture only. Bound AWQ-016 design sha256 `f9629e5434cc744ad243eb6122a8cdbc50f77b3b5fa48a083f3469cb90667ea9`. MVA-1 not started; MVA-2/MVA-3 unauthorized. Taxonomy unchanged. OBJ-003–010 remain unauthorized. | Builder (ADR-0002 approval registration) |

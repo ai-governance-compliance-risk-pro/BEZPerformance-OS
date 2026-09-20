@@ -11,7 +11,7 @@ created: "2026-09-16"
 updated: "2026-09-20"
 review_cadence: "On material strategy change; otherwise Orchestrator may propose operational reordering inside authorized strategy"
 language_note: "Technical English in this file is local working language; subordinate to XDR-004 OPEN; not a project-wide language policy"
-related_adr: [ADR-0001]
+related_adr: [ADR-0001, ADR-0002]
 related_xdr: [XDR-004]
 mpg_ref: BEZPerformance-OS-Master-Project-Goal-v1.0.md
 authority_class_of_this_document: "Official operational planning model; ESC-AWQ003-02 APPROVED 2026-09-16 by Project Owner (Kate); files implemented under AWQ-009 after ESC-AWQ003-01; YAML document status remains DRAFT; exclusions and evolvability as registered below"
@@ -121,7 +121,7 @@ Authority stack (Architect brief AWQ-003 v2 §3.1, verified design; official ope
 - Durable record: Git + portable Markdown/Obsidian
 - Transient: Cursor Projects, session memory, agent store
 
-Related: [ADR-0001](../../Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md), [XDR-004 (OPEN)](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
+Related: [ADR-0001](../../Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md), [ADR-0002](../../Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md) (Approved architecture; MVA-1/2/3 not authorized by that approval), [XDR-004 (OPEN)](../../Foundation/Reviews/Foundation-Knowledge-Matrix.md).
 
 ## Review and update rules
 
@@ -174,3 +174,4 @@ Horizon values used: `now`, `next`, `later`. Dated windows are not claimed. No `
 | 2026-09-17 | AWQ-014 independently verified (`verified`/`complete` condition 8). Durable AWQ-014 instance COMPLETE. OBJ-005 still unauthorized. One local commit; not pushed. | Orchestrator after Verifier |
 | 2026-09-20 | AWQ-015 remaining OBJ-005 RECORD-ONLY hygiene against parent baseline `90180fadd99c3c6099cbe543679f175509e1878b` (VALIDATION/workflow ADR Proposed current-state; MPG Draft sentence; Operations current-HEAD locator). OBJ-005 table row left unchanged: `status: deferred`, `implementation_authorized: false`. OBJ-003–010 remain unauthorized. YAML document `status` remains DRAFT. No schema/horizon redesign. | Builder (AWQ-015 attempt 1) |
 | 2026-09-20 | AWQ-015 independently verified (`verified`/`complete`). Durable AWQ-015 instance COMPLETE. OBJ-005 still `deferred` / unauthorized. One local commit; not pushed. | Orchestrator after Verifier |
+| 2026-09-20 | ADR-0002 registered APPROVED: Project Owner (Kate); hybrid execution/resilience architecture only. Bound design AWQ-016 artifact sha256 `f9629e5434cc744ad243eb6122a8cdbc50f77b3b5fa48a083f3469cb90667ea9`. MVA-1 not auto-authorized; MVA-2/MVA-3 unauthorized. OBJ-003–010 remain `implementation_authorized: false`. YAML `status` remains DRAFT. No schema/horizon redesign. | Builder (ADR-0002 approval registration) |

@@ -19,6 +19,7 @@ effective_date: "2026-09-14"
 foundation_dependency_status: Uncertified
 foundation_lock: Inactive
 adr_0001_status: Approved
+adr_0002_status: Approved
 xdr_001_status: Open
 xdr_004_status: Open
 ---
