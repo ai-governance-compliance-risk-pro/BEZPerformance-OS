@@ -8,7 +8,7 @@ strategic_authority: BP01
 operational_synthesis: MPG-001
 human_owner: Project Owner (Kate)
 created: "2026-09-16"
-updated: "2026-09-17"
+updated: "2026-09-20"
 review_cadence: "On material strategy change; otherwise Orchestrator may propose operational reordering inside authorized strategy"
 language_note: "Technical English in this file is local working language; subordinate to XDR-004 OPEN; not a project-wide language policy"
 related_adr: [ADR-0001]
@@ -32,7 +32,7 @@ Durable operational record: Git portable Markdown. Cursor Projects is transient 
 - `decision_date`: 2026-09-16
 - Manifest (only AC carrier): `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/esc-awq003-02-20260916/requirement-manifest.md` `sha256:7df0cd0f96b76148e482d6af41886c33ca59dc0f707f56807ccfae6aa005fb29`
 - Bound verified design: `/cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-003-20260916/architect-brief-awq-003-v2.md` `sha256:e4825f35ef736e89457f68cbd313853c968a9a7b3de74fb1d2b1f1fb3041191a`
-- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` `status: COMPLETE` at AWQ-009 COMPLETE reconciliation commit `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02` (AWQ-009 published complete; lifecycle not reopened; not current origin/main HEAD; current Git SoT HEAD is `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e`)
+- Bound verified implementation: AWQ-009 instance `AWQ-009-20260916-ops-planning-impl` `status: COMPLETE` at AWQ-009 COMPLETE reconciliation commit `9a4f6d678b7ec4fa02ac39627e4b550798ed2c02` (AWQ-009 published complete; lifecycle not reopened; not current origin/main HEAD; AWQ-015 parent baseline / preflight origin/main is `90180fadd99c3c6099cbe543679f175509e1878b`; this hygiene commit is expected to become local HEAD and is not pushed)
 
 `criterion_id` AC-ESC02-001 (path and hash above), exact criterion text:
 
@@ -172,3 +172,5 @@ Horizon values used: `now`, `next`, `later`. Dated windows are not claimed. No `
 | 2026-09-16 | ESC-AWQ003-02 registered APPROVED: Project Owner (Kate); official operational planning model; scope AC-ESC02-002; evolvability AC-ESC02-003; exclusions AC-ESC02-004; traceability AWQ-003 v2 `e4825f35…41191a` and AWQ-009 COMPLETE at `9a4f6d6`. YAML `status` remains DRAFT. OBJ-003–010 remain `implementation_authorized: false`. No schema/horizon redesign. | Builder (ESC-AWQ003-02) |
 | 2026-09-17 | AWQ-014 RECORD-ONLY hygiene executed against Git SoT HEAD `bddfb4cb5f2dda0e0dd4b895de12bc08f851054e` (MPG YAML `adr_0001_status`; incorrectly stale Operations HEAD locators). OBJ-005 table row left unchanged: `status: deferred`, `implementation_authorized: false`. OBJ-003–010 remain unauthorized. YAML document `status` remains DRAFT. No schema/horizon redesign. | Builder (AWQ-014 attempt 1) |
 | 2026-09-17 | AWQ-014 independently verified (`verified`/`complete` condition 8). Durable AWQ-014 instance COMPLETE. OBJ-005 still unauthorized. One local commit; not pushed. | Orchestrator after Verifier |
+| 2026-09-20 | AWQ-015 remaining OBJ-005 RECORD-ONLY hygiene against parent baseline `90180fadd99c3c6099cbe543679f175509e1878b` (VALIDATION/workflow ADR Proposed current-state; MPG Draft sentence; Operations current-HEAD locator). OBJ-005 table row left unchanged: `status: deferred`, `implementation_authorized: false`. OBJ-003–010 remain unauthorized. YAML document `status` remains DRAFT. No schema/horizon redesign. | Builder (AWQ-015 attempt 1) |
+| 2026-09-20 | AWQ-015 independently verified (`verified`/`complete`). Durable AWQ-015 instance COMPLETE. OBJ-005 still `deferred` / unauthorized. One local commit; not pushed. | Orchestrator after Verifier |

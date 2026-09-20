@@ -332,4 +332,4 @@ For this lifecycle, a material operating-model change means a change to agent pr
 
 Translations of MPG-001 are non-authoritative unless explicitly promoted through an appropriate approval process for MPG-001. Such promotion does not alter BP01-D07 or the language authority of other assets.
 
-While status is Draft, MPG-001 records proposed governing text only. It does not authorize implementation, approve future architecture, certify Foundation, approve ADR-0001, resolve XDR-001 or XDR-004, or activate Foundation Lock.
+While MPG-001 is Active, it records governing operational synthesis. It does not authorize implementation, approve future architecture, certify Foundation, approve ADR-0001, resolve XDR-001 or XDR-004, or activate Foundation Lock.
