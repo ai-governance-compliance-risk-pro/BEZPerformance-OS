@@ -2,10 +2,12 @@
 id: ERM-001
 title: Execution Responsibility Model
 artifact_type: Subordinate architecture specification
-version: "0.1"
-status: DRAFT
-approval_status: PROPOSED
-project_owner_approval: PENDING
+version: "1.0"
+status: Approved
+approval_status: APPROVED
+project_owner: Kate
+project_owner_approval: APPROVED
+approval_date: "2026-09-27"
 implementation_authorized: false
 runtime: NOT IMPLEMENTED
 authority: SUBORDINATE TO ADR-0002
@@ -16,7 +18,11 @@ does_not_activate: [OBJ-003, OBJ-004, OBJ-005, OBJ-006, OBJ-007, OBJ-008, OBJ-00
 
 # Execution Responsibility Model
 
-**Status:** DRAFT / PROPOSED / NOT APPROVED
+**Status:** APPROVED v1.0
+
+**Project Owner:** Kate
+
+**Approval date:** 2026-09-27
 
 **Implementation:** NOT AUTHORIZED
 
@@ -24,9 +30,9 @@ does_not_activate: [OBJ-003, OBJ-004, OBJ-005, OBJ-006, OBJ-007, OBJ-008, OBJ-00
 
 **Authority:** SUBORDINATE TO ADR-0002
 
-**Project Owner approval:** PENDING
+**Project Owner approval:** APPROVED
 
-Creating this file does not approve the specification, does not amend ADR-0002, and does not authorize implementation.
+Project Owner Kate approved this specification on 2026-09-27 as an active architecture specification subordinate to ADR-0002. This approval does not amend ADR-0002 and does not authorize implementation.
 
 ## 1. Place in the authority stack
 
@@ -158,7 +164,7 @@ Capability classes A–E remain the stable routing taxonomy inherited from ADR-0
 
 A capability profile is an optional subordinate selector **inside** an already selected class. Profiles are not capability classes. They do not create authority, do not redefine a class, do not select tools, do not activate deferred objectives, and do not select or permanently bind a provider. They are not mandatory runtime machinery.
 
-The names below are the current vocabulary of this draft. They are not a closed permanent registry. The vocabulary stays extensible as technology changes. Adding or replacing a profile does not require replacing this architecture merely because a reasoning capability evolves.
+The names below are the current vocabulary of this specification. They are not a closed permanent registry. The vocabulary stays extensible as technology changes. Adding or replacing a profile does not require replacing this architecture merely because a reasoning capability evolves.
 
 A future profile that would alter capability-class semantics, authority, assurance, Human Gates, security boundaries, or governance requires the corresponding governed architecture decision. A new name inside an existing class does not.
 
@@ -405,7 +411,7 @@ MVA-1 excludes: Workers; VM; containers; a governed Sandbox runtime; scheduler; 
 19. Provider availability ≠ architecture dependency.
 20. Successful execution ≠ governance approval.
 
-Invariants 6, 14, and 15 name distinctions this draft introduces. They do not amend ADR-0002. ADR-0002 already forbids treating providers as architecture and forbids implementing Workers in this decision.
+Invariants 6, 14, and 15 name distinctions this specification introduces. They do not amend ADR-0002. ADR-0002 already forbids treating providers as architecture and forbids implementing Workers in this decision.
 
 ## 25. Current, logical, and future classification
 
@@ -450,6 +456,6 @@ Prefer an existing governed responsibility over a new component unless a future 
 - Model registry = unnecessary currently.
 - Provider registry = unnecessary currently.
 
-## 27. What this draft does not do
+## 27. What this approval does not do
 
-It does not approve itself. It does not certify Foundation, activate Foundation Lock, resolve XDR-004, change OBJ status, modify agent contracts, or start MVA-1, MVA-2, or MVA-3.
+Approval of this specification does not certify Foundation, activate Foundation Lock, resolve XDR-004, change OBJ status, modify agent contracts, or start MVA-1, MVA-2, or MVA-3. It does not authorize implementation.
