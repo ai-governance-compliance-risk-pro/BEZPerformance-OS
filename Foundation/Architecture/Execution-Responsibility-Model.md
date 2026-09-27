@@ -130,7 +130,9 @@ The envelope applies governance. It does not legislate, approve ADRs, or bypass 
 
 Routing is a **policy inside the Execution Control Envelope**.
 
-The Orchestrator is the current and only internal routing authority (MPG-001 §15). This specification does not create a Router component.
+The Orchestrator is the current and only internal routing authority (MPG-001 §15). This specification does not create a Router component and does not redefine that role.
+
+The Project Coordinator remains external supervisory coordination as already governed by MPG-001 §15. The Project Coordinator does not become a second internal router and is not redefined here.
 
 A future Router component would change that authority boundary and would require a separate governed architecture decision. Until then, one internal routing authority remains.
 
@@ -152,16 +154,24 @@ Routing keys off the required class, not the brand. Class E remains gated by a f
 
 ## 7. Capability profiles
 
-A capability profile is an optional selector **inside** an already selected class. Profiles are not capability classes. They do not grant authority, do not select tools, do not activate deferred objectives, and do not imply a permanent provider.
+Capability classes A–E remain the stable routing taxonomy inherited from ADR-0002. This section does not redefine them.
+
+A capability profile is an optional subordinate selector **inside** an already selected class. Profiles are not capability classes. They do not create authority, do not redefine a class, do not select tools, do not activate deferred objectives, and do not select or permanently bind a provider. They are not mandatory runtime machinery.
+
+The names below are the current vocabulary of this draft. They are not a closed permanent registry. The vocabulary stays extensible as technology changes. Adding or replacing a profile does not require replacing this architecture merely because a reasoning capability evolves.
+
+A future profile that would alter capability-class semantics, authority, assurance, Human Gates, security boundaries, or governance requires the corresponding governed architecture decision. A new name inside an existing class does not.
 
 | Profile | Binding |
 |---|---|
 | `cheap_fast` | Class B |
-| `general` | Class B by default. Class C only when the authorized item already requires high-complexity architecture reasoning |
+| `general` | Class B only, and only for bounded light reasoning already inside the ADR-0002 meaning of Class B (classification, small drafts). It does not override the class. It is not permission to route open-ended or architecture-level work into Class B |
 | `high_reasoning` | Class C |
 | `specialist` | Flag on B or C. Not a class |
 | `long_context` | Constraint on the class already selected. Not a class |
 | `research` | Class C profile |
+
+Architecture reasoning, high-complexity reasoning, or any work the authorized item already places in Class C remains Class C.
 
 `research` profile is not authorization of OBJ-006, OBJ-007, or OBJ-008.
 
@@ -193,7 +203,7 @@ Reasoning authority does not imply execution authority. A reasoning capability r
 
 Current execution actors are the Builder and authorized human-mediated execution.
 
-The current environment is the local Mac.
+The current execution environment is the local Mac. That is a present fact, not a permanent architecture requirement. Portability of the environment is stated in §12. This sentence does not authorize remote execution, a VM, a Worker, a Sandbox, a Cloud Agent, a container, or other infrastructure.
 
 This specification does not call the current session a Worker and does not redefine Builder as Worker.
 
@@ -213,7 +223,9 @@ Worker ≠ Brain. Worker ≠ Execution Control Envelope.
 
 The execution environment is where execution occurs.
 
-Current execution environment: the local Mac.
+Current execution environment: the local Mac. This is the present place of execution. It is not a permanent architecture requirement.
+
+The governance model stays portable to a future compatible execution environment. Moving that place does not, by itself, replace the governance model. Naming the Mac does not authorize remote execution, a VM, a Worker, a Sandbox, a Cloud Agent, a container, or other infrastructure. Those remain separately governed and are not authorized here.
 
 Execution environment ≠ Sandbox. The local Mac is not a governed Sandbox.
 
@@ -262,7 +274,7 @@ No schema and no database are defined. Future executions should be able to disti
 | Authority envelope | CURRENT DURABLE as the authorized item plus ADR-0002 levels |
 | Input context | CURRENT EPHEMERAL (model/session). Durable only for the bytes the item persists in Git |
 | Capability class | CURRENT DURABLE as architecture (ADR-0002). Per-item recording is future structured until an item requires it |
-| Capability profile | PROPOSED in this draft. Not current durable machinery |
+| Capability profile | Optional selector inside an existing class when an authorized item names one. Not durable machinery. Not a closed registry. Not mandatory runtime |
 | Actions | CURRENT DURABLE when they are Git commits or files the item persists; otherwise CURRENT EPHEMERAL |
 | Result | CURRENT DURABLE when committed or recorded on the AWQ outcome |
 | Evidence | CURRENT DURABLE when the repository holds it. A pointer into a transient store is not, by itself, sufficient evidence |
@@ -306,19 +318,19 @@ Better performance ≠ more authority. Any change to authority remains governed.
 
 ## 19. Cost and compute
 
-**Minimum sufficient compute + required assurance** (ADR-0002 §4).
+**Minimum sufficient compute + maximum required assurance** (ADR-0002 §4, unchanged).
 
 | Need | Selection |
 |---|---|
 | Deterministic | Class A, no reasoning capability |
 | Small reasoning | B / `cheap_fast` |
-| General reasoning | B / `general` |
+| Bounded light reasoning already inside Class B | B / `general`. This profile does not override Class B and does not carry architecture or high-complexity work |
 | Architecture or high complexity | C / `high_reasoning` |
 | Specialized domain | B or C / `specialist` |
 | Research reasoning | C / `research` (does not authorize OBJ-006/007/008) |
 | Remote or long execution | Class D only when the item authorizes it |
 
-Cost optimization may influence compute selection. It may not reduce evidence, verification, security, Human Gates, authority controls, or required assurance.
+Cost may reduce unnecessary compute. Cost may not reduce required evidence, verification, security, Human Gates, authority boundaries, or assurance. This specification creates no cost engine and no provider scoring.
 
 ## 20. Provider independence
 
@@ -334,7 +346,11 @@ COMPATIBLE REASONING CAPABILITY
 REQUIRED ASSURANCE
 ```
 
-This specification does not build a Brain registry, a provider registry, a model-scoring database, automatic benchmarking, or automatic provider switching. Those remain future possibilities only if a later governed requirement justifies them.
+A new reasoning technology can be incorporated through the existing capability abstractions when it remains compatible with them. It does not require an architecture rewrite merely because it is cheaper, faster, longer-context, local, remote, multimodal, stronger at reasoning, or built with different implementation technology.
+
+Architecture escalation is required only when the new capability would change a governed boundary: authority, capability-class semantics, security boundary, assurance requirement, execution responsibility, Source of Truth, Human Gate, or infrastructure architecture.
+
+This specification does not build a Brain registry, a provider registry, a model-scoring database, automatic benchmarking, or automatic provider switching. Those remain future possibilities only if a later governed requirement justifies them. No provider name is adopted here.
 
 ## 21. Technology Intelligence boundary
 
@@ -362,7 +378,7 @@ This specification does not authorize MVA-1. MVA-1 is not started.
 
 A future MVA-1, only after a separate authorization, may formalize: task identity, authorization identity, capability class, local preflight, routing decision record, authority envelope, retry ceiling, STOP state, evidence requirement, and independent verification.
 
-Capability profiles remain concepts of this draft. They must not become mandatory MVA-1 runtime machinery unless a later authorization says so.
+Capability profiles remain optional selectors inside classes A–E. They are not a closed registry and must not become mandatory MVA-1 runtime machinery unless a later authorization says so.
 
 MVA-1 excludes: Workers; VM; containers; a governed Sandbox runtime; scheduler; Supabase; database runtime; Technology Intelligence runtime; automatic multi-provider switching; a Brain registry; a provider registry; model scoring; LangGraph; n8n; Claude Agent SDK; other agent SDKs; autonomous research loops; and OBJ-003–010 implementation.
 
@@ -399,11 +415,11 @@ Invariants 6, 14, and 15 name distinctions this draft introduces. They do not am
 | Harness | LOGICAL ONLY |
 | Routing | CURRENT as Orchestrator policy. LOGICAL ONLY as a separate component, which is not created |
 | Capability classes | CURRENT (ADR-0002) |
-| Capability profiles | PROPOSED |
+| Capability profiles | LOGICAL ONLY as optional selectors inside A–E. Not a closed registry. Not runtime. Not a new class |
 | Brain abstraction | LOGICAL ONLY |
 | Hands | LOGICAL ONLY |
 | Execution actor | CURRENT (Builder or authorized human) |
-| Execution environment | CURRENT (local Mac) |
+| Execution environment | CURRENT fact: local Mac. Not a permanent architecture requirement. Not a Sandbox |
 | Worker | FUTURE and NOT AUTHORIZED |
 | Sandbox | FUTURE and NOT AUTHORIZED |
 | Session / event history | LOGICAL ONLY as a distinction. CURRENT EPHEMERAL as storage |

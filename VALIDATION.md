@@ -18,6 +18,7 @@ Result: Passed for package integrity and structural conformance. This validation
 - Foundation-Certification-Workflow.md SHA-256 was refreshed again under AWQ-015 after aligning the remaining current-state sentence that still treated ADR-0001 as Proposed. Historical T7/review hashes and certification language are unchanged. This does not recertify Foundation or re-approve ADR-0001.
 - ADR-0002 was added to this manifest after Project Owner approval (Kate, 2026-09-20). README.md SHA-256 was refreshed for the ADR-0002 entry-point sentence. This does not recertify Foundation, re-approve ADR-0001, or authorize MVA-1/2/3 implementation.
 - Execution-Responsibility-Model.md was added as a DRAFT / PROPOSED / NOT APPROVED specification subordinate to ADR-0002. README.md SHA-256 was refreshed for that discoverability sentence. This does not approve the specification, recertify Foundation, re-approve ADR-0001 or ADR-0002, or authorize MVA-1/2/3 implementation.
+- Execution-Responsibility-Model.md SHA-256 was refreshed after a pre-approval clarification. The specification remains DRAFT / PROPOSED / NOT APPROVED. README.md was not changed. This does not approve the specification, recertify Foundation, re-approve ADR-0001 or ADR-0002, or authorize MVA-1/2/3 implementation.
 
 ## SHA-256 manifest
 
@@ -27,7 +28,7 @@ This report and the ZIP are excluded from their own manifest.
 |---|---|
 | Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md | 4e55efb2f3fad0e7f5e69dabf52d01e4cdf3f7cf56f300e98cbac6eb04fb42ca |
 | Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md | 4a333f0132939da59a972abcd3efb1b9755d29f1d0df7ceddaebb88c2ddd254d |
-| Foundation/Architecture/Execution-Responsibility-Model.md | fe3f5232a4ead8fc60769738da9caa609dc176eaca2c3709da917a31a5e5d870 |
+| Foundation/Architecture/Execution-Responsibility-Model.md | ba26e4a09169cf49bd7be0259d97060a32c641cef37c8c13d6843fd8bcae59eb |
 | Foundation/CKT/BP01/BP01-Foundation-CKT-v1.0.md | 2f9a15baa13e427f1d64c31de765220de4e772de26d3b162697ecc20c57f88f8 |
 | Foundation/CKT/BP01/BP01-Source-Register.md | 919dcc751952d6d715a2d1944cb46f11519ee295d4c434c299f6449cf3935a3d |
 | Foundation/CKT/BP02/BP02-Foundation-CKT-v1.0.md | ec467dcd3b4bd5d4a3c4d5e48cbab10ed24de38c0ec46709540618c7977d7b50 |
