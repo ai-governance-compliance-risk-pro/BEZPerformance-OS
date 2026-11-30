@@ -10,7 +10,7 @@ language_note: "subordinate to XDR-004 OPEN"
 mpg_ref: ../../BEZPerformance-OS-Master-Project-Goal-v1.0.md
 roadmap_ref: ../Roadmaps/Execution-Roadmap-v1.0.md
 created: "2026-09-16"
-updated: "2026-09-20"
+updated: "2026-11-30"
 stale_after: "7 days for ACTIVE/BLOCKED/HUMAN_GATE"
 authority_class_of_this_document: "Official operational planning model; ESC-AWQ003-02 APPROVED 2026-09-16 by Project Owner (Kate); files implemented under AWQ-009 after ESC-AWQ003-01; YAML document status remains DRAFT; exclusions and evolvability as registered below"
 ---
@@ -851,6 +851,45 @@ requirement_manifest_hash: sha256:b31952584f2ee71039e86283a3f305e0408374cd410484
 authorization_locator: "Project Owner Kate 2026-09-20 authorize AWQ-015 as a NEW governed task; manifest /cursor/stores/bc-19de5094-26d3-40d7-9a3b-5a09fc819abb/internal/awq-015-obj005/awq-015-requirement-manifest.md sha256:b31952584f2ee71039e86283a3f305e0408374cd410484ce134bd46b88d08a75"
 ```
 
+### AWQ-017-20261130-executive-derived-views
+
+```yaml
+awq_id: AWQ-017
+instance_id: AWQ-017-20261130-executive-derived-views
+title: Derived German executive documentation
+objective: Provide a derived executive view in professional German without creating a second Source of Truth and without authorizing implementation
+source_reason: Project Owner Kate 2026-11-30 Executive Documentation Authorization; limited to derived executive Markdown; baseline 3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55 verified before execution
+priority: 4
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (Verifier overall verified / complete, attempt 2, condition 8, 11/11 mandatory, 0 regressions); prior ACTIVE→NEEDS_VERIFICATION autonomous; NEEDS_VERIFICATION→ACTIVE verifier-controlled then autonomous after attempt 1 failed verification; AUTHORIZED→ACTIVE autonomous; PROPOSED→AUTHORIZED human-authorized (Kate 2026-11-30)
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier against AWQ-017 Requirement Manifest sha256 6b3de5021b78667f7936afe108db78211ad3f61ec94b16fde43c3fc937f7a9ac; derived view only; XDR-004 OPEN; OBJ-003 remains deferred; Foundation Uncertified / Lock Inactive; MVA-1 not authorized; OBJ-003–010 remain unauthorized; no commit and no push
+evidence: "parent baseline git rev-parse HEAD = 3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55; origin/main equal; 37 versioned paths; manifest sha256 6b3de5021b78667f7936afe108db78211ad3f61ec94b16fde43c3fc937f7a9ac unchanged; attempt 1 artifact sha256 134afb7bc05a90cf559f488a1a9dfed53c63702c33274a1ec92de36e416c375f failed verification condition 5; judged attempt 2 artifact sha256 85b221f163b2e5ac4c3510da906d43e286c646c77dc94db67d3e260e9cd933e7 verified condition 8 before this COMPLETE line; Operations/Executive/README.md sha256 b0f561d01a2bad2b73b5da11c0fee785c8b8e2d958a7a0c2465897339c324698; Operations/Executive/Project-Status.md sha256 e70b361e992fbce8df503358cb43dd5e47b2c6de808f35ff8067faabfea5e415; Operations/Executive/Project-Inventory.md sha256 3cd1919080ba72a269d6ae724556e3a78771fd3299194f27b13d45319de54d37; Operations/Executive/Next-Horizon-Proposal.md sha256 407e698e71212ce50721e7502370b38cdfff98a23119be68502a6c6f5b62f043; no commit; DO NOT push"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, ADR-0002, ERM-001, XDR-004]
+created: "2026-11-30"
+updated: "2026-11-30"
+completed: "2026-11-30"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); one local commit awaits separate human approval; DO NOT push
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: 3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55
+attempt: 2
+attempt_kind: remediation_retry
+requirement_manifest_hash: sha256:6b3de5021b78667f7936afe108db78211ad3f61ec94b16fde43c3fc937f7a9ac
+authorization_locator: "Project Owner Kate 2026-11-30 Executive Documentation Authorization, section 1; manifest sha256:6b3de5021b78667f7936afe108db78211ad3f61ec94b16fde43c3fc937f7a9ac"
+scope: Derived executive Markdown under Operations/Executive plus this AWQ registration and the external requirement manifest. No other repository files.
+canonical_sources: [BEZPerformance-OS-Master-Project-Goal-v1.0.md, Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md, Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md, Foundation/Architecture/Execution-Responsibility-Model.md, Operations/Roadmaps/Execution-Roadmap-v1.0.md, Operations/AWQ/Autonomous-Work-Queue-Master.md, Foundation/Reviews/Foundation-Knowledge-Matrix.md]
+execution_responsibility: Orchestrator routes and records transitions; Builder writes the derived Markdown; Verifier judges the manifest and the artifact; Human approves any later commit
+exclusions: [MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation certification, Foundation Lock, MVA-1, OBJ-003 activation, OBJ-004 through OBJ-010 activation, XDR-004 closure, project-wide language policy, Pages file, AVERION materials, historical Codex copy, PNG create/replace/move, commercial approval, phase numbering, commit, push]
+```
+
 ## 10. History (append-only)
 
 | date | change | actor |
@@ -872,3 +911,11 @@ authorization_locator: "Project Owner Kate 2026-09-20 authorize AWQ-015 as a NEW
 | 2026-09-20 | AWQ-015-obj005-remaining-docs-hygiene ACTIVE→NEEDS_VERIFICATION (autonomous). Builder returned RECORD-ONLY CURRENT_STALE edits; working tree dirty; no commit; Verifier has not judged. AWQ-014 remains COMPLETE. OBJ-003–010 remain `implementation_authorized: false`. | Builder (AWQ-015 attempt 1) |
 | 2026-09-20 | AWQ-015-obj005-remaining-docs-hygiene NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier overall `verified` / completeness `complete`; 6/6 mandatory pass; 0 mandatory regressions. Exactly one local commit; working tree clean; DO NOT push. OBJ-003–010 remain unauthorized. AWQ-014 remains COMPLETE. OBJ-005 remains deferred. | Orchestrator after Verifier |
 | 2026-09-20 | ADR-0002 registered APPROVED: Project Owner (Kate); hybrid execution/resilience architecture only. Bound AWQ-016 design sha256 `f9629e5434cc744ad243eb6122a8cdbc50f77b3b5fa48a083f3469cb90667ea9`. MVA-1 not started; MVA-2/MVA-3 unauthorized. Taxonomy unchanged. OBJ-003–010 remain unauthorized. | Builder (ADR-0002 approval registration) |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views (create)→DRAFT (autonomous). Next free family identifier after AWQ-016. Baseline `git rev-parse HEAD` = `3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55`, equal to `origin/main`, 37 versioned paths, tracked tree clean. Taxonomy unchanged. | Orchestrator |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views DRAFT→PROPOSED (autonomous). Objective, scope, sources, exclusions, and verification requirement recorded. Manifest sha256 `6b3de5021b78667f7936afe108db78211ad3f61ec94b16fde43c3fc937f7a9ac`. | Orchestrator |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views PROPOSED→AUTHORIZED (human-authorized). Locator: Project Owner Kate 2026-11-30 Executive Documentation Authorization, section 1. Limited to derived executive Markdown. | Orchestrator |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views AUTHORIZED→ACTIVE (autonomous). GATE_CHECK: no new material decision inside the authorization. Derived Markdown only. | Orchestrator |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views ACTIVE→NEEDS_VERIFICATION (autonomous). Four executive Markdown files written. Working tree dirty. No commit. Verifier has not judged. XDR-004 remains OPEN. OBJ-003–010 remain unauthorized. | Builder (AWQ-017 attempt 1) |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views NEEDS_VERIFICATION→ACTIVE (verifier-controlled then autonomous). Verifier attempt 1 overall failed verification, condition 5, AC-017-004 and AC-017-011. Artifact sha256 `134afb7bc05a90cf559f488a1a9dfed53c63702c33274a1ec92de36e416c375f`. Remediation remains. Manifest unchanged. | Orchestrator after Verifier |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views ACTIVE→NEEDS_VERIFICATION (autonomous). Builder corrected German grammar and removed the unsupported product name. Working tree dirty. No commit. Verifier has not judged attempt 2. | Builder (AWQ-017 attempt 2) |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 2 overall `verified` / completeness `complete`; condition 8; 11/11 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `85b221f163b2e5ac4c3510da906d43e286c646c77dc94db67d3e260e9cd933e7`. No commit. DO NOT push. XDR-004 remains OPEN. OBJ-003–010 remain unauthorized. | Orchestrator after Verifier |
