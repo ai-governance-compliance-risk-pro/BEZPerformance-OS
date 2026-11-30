@@ -890,6 +890,45 @@ execution_responsibility: Orchestrator routes and records transitions; Builder w
 exclusions: [MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation certification, Foundation Lock, MVA-1, OBJ-003 activation, OBJ-004 through OBJ-010 activation, XDR-004 closure, project-wide language policy, Pages file, AVERION materials, historical Codex copy, PNG create/replace/move, commercial approval, phase numbering, commit, push]
 ```
 
+### AWQ-018-20261130-integrity-publication-record
+
+```yaml
+awq_id: AWQ-018
+instance_id: AWQ-018-20261130-integrity-publication-record
+title: RECORD-ONLY integrity reference and AWQ-017 publication note
+objective: Reconcile the stale Knowledge Matrix integrity reference and append the AWQ-017 publication record without reopening AWQ-017 or changing approved architecture
+source_reason: Project Owner Kate 2026-11-30 Controlled Integrity & Governance Correction; baseline b8074b2064a15aa507835b492f6dca1fadd9f4f2 verified before execution
+priority: 4
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (Verifier overall verified / complete, attempt 1, condition 8, 6/6 mandatory, 0 regressions); prior ACTIVE→NEEDS_VERIFICATION autonomous; AUTHORIZED→ACTIVE autonomous; PROPOSED→AUTHORIZED human-authorized (Kate 2026-11-30)
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier against AWQ-018 Requirement Manifest sha256 9a2141e515190ce6ed5a557a9953fe35b23b18296ff5614187fd5f5152e4ed7b; historical matrix hash preserved; current matrix hash 8ffcfe5d096dfddc0367cbc843afe68fd93d2231d68282e445cd0b3497e35157; all 23 table rows match files; AWQ-017 remains COMPLETE / STOP_DONE; next_action not rewritten; XDR-004 OPEN; OBJ-003–010 remain unauthorized; no commit and no push
+evidence: "parent baseline git rev-parse HEAD = b8074b2064a15aa507835b492f6dca1fadd9f4f2; origin/main equal; 41 versioned paths; manifest sha256 9a2141e515190ce6ed5a557a9953fe35b23b18296ff5614187fd5f5152e4ed7b; judged artifact sha256 b2bbbd83919dacec722fc37b41bf4b16257d8028459da3e62048a49accbd260b verified condition 8 before this COMPLETE line; Knowledge Matrix file unchanged sha256 8ffcfe5d096dfddc0367cbc843afe68fd93d2231d68282e445cd0b3497e35157; no commit; DO NOT push"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, XDR-004]
+created: "2026-11-30"
+updated: "2026-11-30"
+completed: "2026-11-30"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); one local commit awaits separate human approval; DO NOT push
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: b8074b2064a15aa507835b492f6dca1fadd9f4f2
+attempt: 1
+attempt_kind: initial
+requirement_manifest_hash: sha256:9a2141e515190ce6ed5a557a9953fe35b23b18296ff5614187fd5f5152e4ed7b
+authorization_locator: "Project Owner Kate 2026-11-30 Controlled Integrity & Governance Correction, section 1; manifest sha256:9a2141e515190ce6ed5a557a9953fe35b23b18296ff5614187fd5f5152e4ed7b"
+scope: VALIDATION.md integrity note and current Knowledge Matrix table hash; append-only AWQ-017 publication history row; this AWQ-018 registration. No other files.
+canonical_sources: [VALIDATION.md, Foundation/Reviews/Foundation-Knowledge-Matrix.md, Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md, Operations/AWQ/Autonomous-Work-Queue-Master.md]
+execution_responsibility: Orchestrator routes and records transitions; Builder writes the two documentary corrections; Verifier judges the manifest and the artifact; Human approves any later commit
+exclusions: [Knowledge Matrix content, MPG-001, ADR-0001, ADR-0002, ERM-001, XDR-001 closure, XDR-004 closure, Foundation certification, Foundation Lock, MVA-1, OBJ-003 activation, OBJ-004 through OBJ-010 activation, executive documents, Pages file, PNG files, AVERION materials, historical Codex copy, AWQ-017 reopen, next_action rewrite, commit, push]
+```
+
 ## 10. History (append-only)
 
 | date | change | actor |
@@ -919,3 +958,10 @@ exclusions: [MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation certification, Fou
 | 2026-11-30 | AWQ-017-20261130-executive-derived-views NEEDS_VERIFICATION→ACTIVE (verifier-controlled then autonomous). Verifier attempt 1 overall failed verification, condition 5, AC-017-004 and AC-017-011. Artifact sha256 `134afb7bc05a90cf559f488a1a9dfed53c63702c33274a1ec92de36e416c375f`. Remediation remains. Manifest unchanged. | Orchestrator after Verifier |
 | 2026-11-30 | AWQ-017-20261130-executive-derived-views ACTIVE→NEEDS_VERIFICATION (autonomous). Builder corrected German grammar and removed the unsupported product name. Working tree dirty. No commit. Verifier has not judged attempt 2. | Builder (AWQ-017 attempt 2) |
 | 2026-11-30 | AWQ-017-20261130-executive-derived-views NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 2 overall `verified` / completeness `complete`; condition 8; 11/11 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `85b221f163b2e5ac4c3510da906d43e286c646c77dc94db67d3e260e9cd933e7`. No commit. DO NOT push. XDR-004 remains OPEN. OBJ-003–010 remain unauthorized. | Orchestrator after Verifier |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record (create)→DRAFT (autonomous). Next free family identifier after AWQ-017. Baseline `b8074b2064a15aa507835b492f6dca1fadd9f4f2`. Taxonomy unchanged. AWQ-017 not reopened. OBJ-005 not activated. | Orchestrator |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record DRAFT→PROPOSED (autonomous). Objective, scope, sources, exclusions, and verification requirement recorded. Manifest sha256 `9a2141e515190ce6ed5a557a9953fe35b23b18296ff5614187fd5f5152e4ed7b`. | Orchestrator |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record PROPOSED→AUTHORIZED (human-authorized). Locator: Project Owner Kate 2026-11-30 Controlled Integrity & Governance Correction, section 1. | Orchestrator |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record AUTHORIZED→ACTIVE (autonomous). GATE_CHECK: documentary reconciliation only. No architectural change. | Orchestrator |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record ACTIVE→NEEDS_VERIFICATION (autonomous). VALIDATION note and current hash recorded. AWQ-017 publication row appended. Working tree dirty. No commit. Verifier has not judged. | Builder (AWQ-018 attempt 1) |
+| 2026-11-30 | AWQ-018-20261130-integrity-publication-record NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 1 overall `verified` / completeness `complete`; condition 8; 6/6 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `b2bbbd83919dacec722fc37b41bf4b16257d8028459da3e62048a49accbd260b`. This COMPLETE line was appended after that judgment. No commit. DO NOT push. AWQ-017 remains COMPLETE. OBJ-003–010 remain unauthorized. | Orchestrator after Verifier |
+| 2026-11-30 | AWQ-017-20261130-executive-derived-views publication reconciliation, append-only under AWQ-018. Item remains COMPLETE / STOP_DONE. Separate human authorization published commit `b8074b2064a15aa507835b492f6dca1fadd9f4f2` by verified fast-forward `3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55`..`b8074b2064a15aa507835b492f6dca1fadd9f4f2` on 2026-11-30. Previous no-commit and no-push instructions remain the historical pre-publication execution scope. Prior status transitions, evidence, digests, hashes and history entries were not rewritten. `next_action` was not rewritten. | Orchestrator (AWQ-018) |
