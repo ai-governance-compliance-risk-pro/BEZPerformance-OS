@@ -20,6 +20,7 @@ Result: Passed for package integrity and structural conformance. This validation
 - Execution-Responsibility-Model.md was added as a DRAFT / PROPOSED / NOT APPROVED specification subordinate to ADR-0002. README.md SHA-256 was refreshed for that discoverability sentence. This does not approve the specification, recertify Foundation, re-approve ADR-0001 or ADR-0002, or authorize MVA-1/2/3 implementation.
 - Execution-Responsibility-Model.md SHA-256 was refreshed after a pre-approval clarification. The specification remains DRAFT / PROPOSED / NOT APPROVED. README.md was not changed. This does not approve the specification, recertify Foundation, re-approve ADR-0001 or ADR-0002, or authorize MVA-1/2/3 implementation.
 - Execution-Responsibility-Model.md was registered APPROVED v1.0 by Project Owner Kate on 2026-09-27, subordinate to ADR-0002. README.md SHA-256 was refreshed for that status sentence. Execution-Responsibility-Model.md SHA-256 below is the approved text. This does not authorize implementation, recertify Foundation, re-approve ADR-0001 or ADR-0002, or authorize MVA-1/2/3.
+- 2026-11-30, AWQ-018: Foundation-Knowledge-Matrix.md SHA-256 `68ed7f35dd8f59052f16be911a0fb2d07e951799ac0e996b6e5c0cbde47571ee` remains the historical integrity evidence for that file at commit `3444624161ec16be5be388d87baeb188275cd8dd`. Commit `129845126cc564afaa00cfc75f7de80c778ffd92` changed the Matrix as the documented follow-through of the ADR-0001 approval. The current file SHA-256 is `8ffcfe5d096dfddc0367cbc843afe68fd93d2231d68282e445cd0b3497e35157` and is the table value below. This correction does not certify Foundation, activate Foundation Lock, close XDR-001 or XDR-004, or activate OBJ-003 through OBJ-010.
 
 ## SHA-256 manifest
 
@@ -43,7 +44,7 @@ This report and the ZIP are excluded from their own manifest.
 | Foundation/Reviews/BP03-Claim-Source-Audit-v1.0.md | cee704b7cb779f9286d16a4deb8f71a13caeafecc31e129a2f4b727183165a2a |
 | Foundation/Reviews/BP03-Foundation-Review-v1.0.md | 43e30908ef40c3196bc46311e6ff0f9e2dfc68c896aea06bb0cb3651de0eff7d |
 | Foundation/Reviews/Foundation-Certification-Workflow.md | fc46271c53227f45de4ec3dc94dca6b2bfd38ba2020b5c54aa83d16a1f02be8d |
-| Foundation/Reviews/Foundation-Knowledge-Matrix.md | 68ed7f35dd8f59052f16be911a0fb2d07e951799ac0e996b6e5c0cbde47571ee |
+| Foundation/Reviews/Foundation-Knowledge-Matrix.md | 8ffcfe5d096dfddc0367cbc843afe68fd93d2231d68282e445cd0b3497e35157 |
 | Foundation/Standards/KPS/KPS-0002-BP01-Foundation-Certification.md | 24636fb806ff031b6c3da47428ac78dd3e3a4f8420c294ddd552a11850e6b4b6 |
 | Foundation/Standards/KPS/KPS-0002-BP02-Foundation-Certification.md | e87f3dcd519796eabf3491a878aef1889aad232ba02ba8d1643cd555f3abaf20 |
 | Foundation/Standards/KPS/KPS-0002-BP03-Foundation-Certification.md | dd237c930c6f94cc4b6371276545ad5ec1dcb79aa0dbe62f069523ebb2cb4334 |
