@@ -929,6 +929,45 @@ execution_responsibility: Orchestrator routes and records transitions; Builder w
 exclusions: [Knowledge Matrix content, MPG-001, ADR-0001, ADR-0002, ERM-001, XDR-001 closure, XDR-004 closure, Foundation certification, Foundation Lock, MVA-1, OBJ-003 activation, OBJ-004 through OBJ-010 activation, executive documents, Pages file, PNG files, AVERION materials, historical Codex copy, AWQ-017 reopen, next_action rewrite, commit, push]
 ```
 
+### AWQ-019-20261130-executive-visual-integration
+
+```yaml
+awq_id: AWQ-019
+instance_id: AWQ-019-20261130-executive-visual-integration
+title: Integrate approved executive visual assets
+objective: Place the human-approved Light Edition diagrams in the derived executive view without altering their bytes or authorizing implementation
+source_reason: Project Owner Kate 2026-11-30 Executive Visual Integration; baseline b5a9aacdb3ca05cffdd3b87c11df63e9ff3a6a47 verified before execution; 23/23 integrity rows matched
+priority: 4
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (Verifier overall verified / complete, attempt 1, condition 8, 5/5 mandatory, 0 regressions); prior ACTIVE→NEEDS_VERIFICATION autonomous; AUTHORIZED→ACTIVE autonomous; PROPOSED→AUTHORIZED human-authorized (Kate 2026-11-30)
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier against AWQ-019 Requirement Manifest sha256 da1475949bd627fa33465d4a9b6d6031c79d022a0d6d8c846044207f34c93330; PNG bytes unchanged from acquired originals; visual claims consistent with canonical sources; XDR-004 OPEN; OBJ-003–010 remain unauthorized; no commit and no push
+evidence: "parent baseline git rev-parse HEAD = b5a9aacdb3ca05cffdd3b87c11df63e9ff3a6a47; origin/main equal; 41 versioned paths; 23 integrity rows matched before execution; manifest sha256 da1475949bd627fa33465d4a9b6d6031c79d022a0d6d8c846044207f34c93330; judged artifact sha256 d19707dc404c46c965b10b3dd1b636569287c89a61a2136d07403750b081a1d0 verified condition 8 before this COMPLETE line; Documentation-Baseline-Map.png sha256 d31a6170c0cfed66cd5b3e8817d9a9f9b98bfdc922ab1ca449851e4e82823b3d; Next-Horizon-Proposal.png sha256 5397c0f6dc62d35ae0b8aa5b0a5c8badd2488ca1171ffd3bd9f3440e1c57c17e; no commit; DO NOT push"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, ADR-0002, ERM-001, XDR-004]
+created: "2026-11-30"
+updated: "2026-11-30"
+completed: "2026-11-30"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); one local commit awaits separate human approval; DO NOT push
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: b5a9aacdb3ca05cffdd3b87c11df63e9ff3a6a47
+attempt: 1
+attempt_kind: initial
+requirement_manifest_hash: sha256:da1475949bd627fa33465d4a9b6d6031c79d022a0d6d8c846044207f34c93330
+authorization_locator: "Project Owner Kate 2026-11-30 Executive Visual Integration, section 1; manifest sha256:da1475949bd627fa33465d4a9b6d6031c79d022a0d6d8c846044207f34c93330"
+scope: Operations/Executive/Visual-Design-Guidelines.md; Operations/Executive/Visuals/README.md; Operations/Executive/Visuals/Documentation-Baseline-Map.png; Operations/Executive/Visuals/Next-Horizon-Proposal.png; navigation rows in Operations/Executive/README.md; this AWQ-019 registration.
+canonical_sources: [BEZPerformance-OS-Master-Project-Goal-v1.0.md, Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md, Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md, Foundation/Architecture/Execution-Responsibility-Model.md, Operations/Roadmaps/Execution-Roadmap-v1.0.md, Operations/AWQ/Autonomous-Work-Queue-Master.md, Operations/Executive/Project-Status.md, Operations/Executive/Project-Inventory.md, Operations/Executive/Next-Horizon-Proposal.md, VALIDATION.md]
+execution_responsibility: Orchestrator routes and records transitions; Builder places the unchanged images and writes the German derived notes; Verifier judges the manifest and the artifact; Human approves any later commit
+exclusions: [image redesign, further generation, MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation certification, Foundation Lock, MVA-1, Radar activation, XDR-001 closure, XDR-004 closure, OBJ-003 through OBJ-010 activation, unrelated local files, commit, push]
+```
+
 ## 10. History (append-only)
 
 | date | change | actor |
@@ -965,3 +1004,9 @@ exclusions: [Knowledge Matrix content, MPG-001, ADR-0001, ADR-0002, ERM-001, XDR
 | 2026-11-30 | AWQ-018-20261130-integrity-publication-record ACTIVE→NEEDS_VERIFICATION (autonomous). VALIDATION note and current hash recorded. AWQ-017 publication row appended. Working tree dirty. No commit. Verifier has not judged. | Builder (AWQ-018 attempt 1) |
 | 2026-11-30 | AWQ-018-20261130-integrity-publication-record NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 1 overall `verified` / completeness `complete`; condition 8; 6/6 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `b2bbbd83919dacec722fc37b41bf4b16257d8028459da3e62048a49accbd260b`. This COMPLETE line was appended after that judgment. No commit. DO NOT push. AWQ-017 remains COMPLETE. OBJ-003–010 remain unauthorized. | Orchestrator after Verifier |
 | 2026-11-30 | AWQ-017-20261130-executive-derived-views publication reconciliation, append-only under AWQ-018. Item remains COMPLETE / STOP_DONE. Separate human authorization published commit `b8074b2064a15aa507835b492f6dca1fadd9f4f2` by verified fast-forward `3a00dc22b7e2c6a5b44fc34247bd57d3d4ca7c55`..`b8074b2064a15aa507835b492f6dca1fadd9f4f2` on 2026-11-30. Previous no-commit and no-push instructions remain the historical pre-publication execution scope. Prior status transitions, evidence, digests, hashes and history entries were not rewritten. `next_action` was not rewritten. | Orchestrator (AWQ-018) |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration (create)→DRAFT (autonomous). Next free family identifier after AWQ-018. Baseline `b5a9aacdb3ca05cffdd3b87c11df63e9ff3a6a47`. 23/23 integrity rows matched. Taxonomy unchanged. AWQ-017 and AWQ-018 not reopened. | Orchestrator |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration DRAFT→PROPOSED (autonomous). Objective, scope, sources, exclusions, and verification requirement recorded. Manifest sha256 `da1475949bd627fa33465d4a9b6d6031c79d022a0d6d8c846044207f34c93330`. | Orchestrator |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration PROPOSED→AUTHORIZED (human-authorized). Locator: Project Owner Kate 2026-11-30 Executive Visual Integration, section 1. Approved Light Edition only. | Orchestrator |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration AUTHORIZED→ACTIVE (autonomous). GATE_CHECK: visual inspection found no factual error requiring a stop. Derived documentation only. | Orchestrator |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration ACTIVE→NEEDS_VERIFICATION (autonomous). Original PNG bytes placed. German notes and navigation rows written. Working tree dirty. No commit. Verifier has not judged. | Builder (AWQ-019 attempt 1) |
+| 2026-11-30 | AWQ-019-20261130-executive-visual-integration NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 1 overall `verified` / completeness `complete`; condition 8; 5/5 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `d19707dc404c46c965b10b3dd1b636569287c89a61a2136d07403750b081a1d0`. This COMPLETE line was appended after that judgment. No commit. DO NOT push. AWQ-017 and AWQ-018 remain COMPLETE. XDR-004 remains OPEN. | Orchestrator after Verifier |

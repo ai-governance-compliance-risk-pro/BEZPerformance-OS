@@ -18,6 +18,8 @@ Diese Mappe macht den erreichten Stand für die Führung lesbar. Sie ersetzt wed
 | [Project-Status.md](Project-Status.md) | Was genehmigt, dokumentiert, zurückgestellt oder nicht autorisiert ist |
 | [Project-Inventory.md](Project-Inventory.md) | Welche Unterlagen zum Basisstand gehören und welche nur lokal oder außerhalb liegen |
 | [Next-Horizon-Proposal.md](Next-Horizon-Proposal.md) | Welche Entscheidungen offen sind. Kein genehmigter Ausführungshorizont |
+| [Visual-Design-Guidelines.md](Visual-Design-Guidelines.md) | Genehmigte visuelle Richtung dieser Führungssicht |
+| [Visuals/README.md](Visuals/README.md) | Die zwei genehmigten Bilder und ihre Herkunft |
 
 Technische Dateinamen, Kennungen und Pfade bleiben Englisch. Der Führungstext ist Deutsch.
 
