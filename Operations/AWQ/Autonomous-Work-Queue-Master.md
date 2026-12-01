@@ -968,6 +968,45 @@ execution_responsibility: Orchestrator routes and records transitions; Builder p
 exclusions: [image redesign, further generation, MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation certification, Foundation Lock, MVA-1, Radar activation, XDR-001 closure, XDR-004 closure, OBJ-003 through OBJ-010 activation, unrelated local files, commit, push]
 ```
 
+### AWQ-020-20261201-executive-brand-visual-consolidation
+
+```yaml
+awq_id: AWQ-020
+instance_id: AWQ-020-20261201-executive-brand-visual-consolidation
+title: Consolidate approved executive brand and revised visuals
+objective: Place the human-approved revised diagrams and record the approved brand decisions in the derived executive view without redesign or implementation
+source_reason: Project Owner Kate 2026-12-01 Controlled Brand & Visual Consolidation; baseline fffe280f957013d31d02a708b70b19d3700d5193 verified before execution; 23/23 integrity rows matched
+priority: 4
+status: COMPLETE
+execution_mode: IMPLEMENT
+authority: last transition NEEDS_VERIFICATION→COMPLETE verifier-controlled (Verifier overall verified / complete, attempt 1, condition 8, 9/9 mandatory, 0 regressions); prior ACTIVE→NEEDS_VERIFICATION autonomous; AUTHORIZED→ACTIVE autonomous; PROPOSED→AUTHORIZED human-authorized (Kate 2026-12-01)
+dependencies: []
+blockers: []
+human_gate: false
+assigned_role: Orchestrator
+verification_requirement: Independent Verifier against AWQ-020 Requirement Manifest sha256 c7e028c76fca878f3d07191365beb3ea88d99ca283a5ad320770d967c01717a7; revised PNG bytes unchanged from acquired originals; footer-only change on Diagramm 01 and 02; Diagramm 03 remains a concept; XDR-004 OPEN; OBJ-008 remains deferred; AWQ-019 evidence not rewritten; no commit and no push
+evidence: "parent baseline git rev-parse HEAD = fffe280f957013d31d02a708b70b19d3700d5193; origin/main equal; 45 versioned paths; 23 integrity rows matched before execution; manifest sha256 c7e028c76fca878f3d07191365beb3ea88d99ca283a5ad320770d967c01717a7; judged artifact sha256 946da5a434feb91814ca3be39f495fe587f4b8fbf77d80c79a9618271092047f verified condition 8 before this COMPLETE line; Documentation-Baseline-Map.png sha256 2b51753922edaae177c0fdc7ce789af20cf4652a6dba6f4759303d663ea6da52; Next-Horizon-Proposal.png sha256 f7a120b7acfa5aee3ee3b2f6053d7b6d7b17996c7db1d481c1426e2cae6bf5d3; Technology-Knowledge-Radar.png sha256 ea157f2e043ea43f17d83333f3e0728aed1823c9ffc4ecff7eba70be051ef0db; Diagramm 01 rows 0-1406 identical to fffe280 bytes and differences confined to rows 1407-1519; Diagramm 02 rows 0-1419 identical to fffe280 bytes and differences confined to rows 1420-1519; prior AWQ-019 hashes remain only in the untouched AWQ-019 record and in Git history; no commit; DO NOT push"
+related_mpg_adr_xdr: [MPG-001, ADR-0001, ADR-0002, ERM-001, XDR-004]
+created: "2026-12-01"
+updated: "2026-12-01"
+completed: "2026-12-01"
+outcome: STOP_DONE
+next_action: none (item terminal COMPLETE); one local commit awaits separate human approval; DO NOT push
+historical_flag: false
+superseded_by: ""
+blocked_restore_state: ""
+stale: false
+git_trace: fffe280f957013d31d02a708b70b19d3700d5193
+attempt: 1
+attempt_kind: initial
+requirement_manifest_hash: sha256:c7e028c76fca878f3d07191365beb3ea88d99ca283a5ad320770d967c01717a7
+authorization_locator: "Project Owner Kate 2026-12-01 Controlled Brand & Visual Consolidation, section 1; manifest sha256:c7e028c76fca878f3d07191365beb3ea88d99ca283a5ad320770d967c01717a7"
+scope: Operations/Executive/Visual-Design-Guidelines.md; Operations/Executive/Visuals/README.md; Operations/Executive/Visuals/Documentation-Baseline-Map.png; Operations/Executive/Visuals/Next-Horizon-Proposal.png; Operations/Executive/Visuals/Technology-Knowledge-Radar.png; this AWQ-020 registration. Operations/Executive/README.md navigation was not changed because the existing Visuals link already reaches the third image.
+canonical_sources: [BEZPerformance-OS-Master-Project-Goal-v1.0.md, Foundation/Architecture/ADR-0001-Canonical-Architecture-Mapping.md, Foundation/Architecture/ADR-0002-Hybrid-Autonomous-Execution-Resilience-Architecture.md, Foundation/Architecture/Execution-Responsibility-Model.md, Operations/Roadmaps/Execution-Roadmap-v1.0.md, Operations/AWQ/Autonomous-Work-Queue-Master.md, Operations/Executive/Project-Status.md, Operations/Executive/Project-Inventory.md, Operations/Executive/Next-Horizon-Proposal.md, VALIDATION.md]
+execution_responsibility: Orchestrator routes and records transitions; Builder places the unchanged revised images and writes the German derived notes; Verifier judges the manifest and the artifact; Human approves any later commit
+exclusions: [image redesign, further generation, MPG-001, ADR-0001, ADR-0002, ERM-001, Foundation knowledge, Foundation certification, Foundation Lock, MVA-1, Radar implementation, OBJ-008 activation, XDR-001 closure, XDR-004 closure, project-wide language policy, logo, definitive font family, complete Corporate Identity System, AWQ-019 evidence rewrite, unrelated local files, commit, push]
+```
+
 ## 10. History (append-only)
 
 | date | change | actor |
@@ -1010,3 +1049,9 @@ exclusions: [image redesign, further generation, MPG-001, ADR-0001, ADR-0002, ER
 | 2026-11-30 | AWQ-019-20261130-executive-visual-integration AUTHORIZED→ACTIVE (autonomous). GATE_CHECK: visual inspection found no factual error requiring a stop. Derived documentation only. | Orchestrator |
 | 2026-11-30 | AWQ-019-20261130-executive-visual-integration ACTIVE→NEEDS_VERIFICATION (autonomous). Original PNG bytes placed. German notes and navigation rows written. Working tree dirty. No commit. Verifier has not judged. | Builder (AWQ-019 attempt 1) |
 | 2026-11-30 | AWQ-019-20261130-executive-visual-integration NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 1 overall `verified` / completeness `complete`; condition 8; 5/5 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `d19707dc404c46c965b10b3dd1b636569287c89a61a2136d07403750b081a1d0`. This COMPLETE line was appended after that judgment. No commit. DO NOT push. AWQ-017 and AWQ-018 remain COMPLETE. XDR-004 remains OPEN. | Orchestrator after Verifier |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation (create)→DRAFT (autonomous). Next free family identifier after AWQ-019. Baseline `fffe280f957013d31d02a708b70b19d3700d5193`. 23/23 integrity rows matched. Taxonomy unchanged. AWQ-017, AWQ-018 and AWQ-019 not reopened. | Orchestrator |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation DRAFT→PROPOSED (autonomous). Objective, scope, sources, exclusions, and verification requirement recorded. Manifest sha256 `c7e028c76fca878f3d07191365beb3ea88d99ca283a5ad320770d967c01717a7`. | Orchestrator |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation PROPOSED→AUTHORIZED (human-authorized). Locator: Project Owner Kate 2026-12-01 Controlled Brand & Visual Consolidation, section 1. Revised assets and named brand decisions only. | Orchestrator |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation AUTHORIZED→ACTIVE (autonomous). GATE_CHECK: acquisition hashes matched; Diagramm 01 and 02 differ from the published bytes only in the footer; Diagramm 03 is a concept and OBJ-008 stays deferred. No new versioning path required. | Orchestrator |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation ACTIVE→NEEDS_VERIFICATION (autonomous). Revised PNG bytes placed. German notes updated. Executive README navigation unchanged. Working tree dirty. No commit. Verifier has not judged. AWQ-019 evidence and digests were not rewritten. | Builder (AWQ-020 attempt 1) |
+| 2026-12-01 | AWQ-020-20261201-executive-brand-visual-consolidation NEEDS_VERIFICATION→COMPLETE (verifier-controlled). Verifier attempt 1 overall `verified` / completeness `complete`; condition 8; 9/9 mandatory pass; 0 mandatory regressions. Judged artifact sha256 `946da5a434feb91814ca3be39f495fe587f4b8fbf77d80c79a9618271092047f`. This COMPLETE line was appended after that judgment. No commit. DO NOT push. AWQ-017, AWQ-018 and AWQ-019 remain COMPLETE. XDR-004 remains OPEN. OBJ-008 remains deferred. | Orchestrator after Verifier |
